@@ -31,11 +31,17 @@ function getSectionTargetY(sectionId: string): number | null {
 }
 
 function scrollToSection(sectionId: string, immediate: boolean): boolean {
-  const targetY = getSectionTargetY(sectionId);
-  if (targetY === null) return false;
   const lenis = typeof window !== "undefined" ? window.__lenis : undefined;
   if (lenis) {
-    lenis.scrollTo(targetY, immediate ? { immediate: true } : { duration: 0.9 });
+    lenis.resize();
+  }
+  const targetY = getSectionTargetY(sectionId);
+  if (targetY === null) return false;
+  if (lenis) {
+    lenis.scrollTo(
+      targetY,
+      immediate ? { immediate: true, force: true } : { duration: 0.9 }
+    );
   } else {
     window.scrollTo({
       top: targetY,
