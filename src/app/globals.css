@@ -73,22 +73,81 @@ body {
   box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.28);
 }
 
-/* Custom subtle scrollbar */
-::-webkit-scrollbar {
-  width: 7px;
+/* Hide outer native scrollbar cleanly in favor of the adaptive scroll rail */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-::-webkit-scrollbar-track {
-  background: #FAFAFA;
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(20, 20, 20, 0.2);
-  border-radius: 9999px;
+/* Adaptive Top-to-Bottom Scroll Progress Rail (starts cleanly below 65px Navbar) */
+.mp-scroll-rail {
+  position: fixed;
+  top: 65px;
+  bottom: 0;
+  right: 0;
+  width: 14px;
+  z-index: 40;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
-::-webkit-scrollbar-thumb:hover {
+body:not(:has(> header, > div > header)) .mp-scroll-rail {
+  top: 0;
+}
+
+html.mp-loading .mp-scroll-rail,
+html.mp-loader-exiting .mp-scroll-rail {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mp-scroll-rail {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+}
+
+.mp-scroll-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 2.5px;
+  background: rgba(128, 128, 128, 0.14);
+  transition: width 0.18s ease, background-color 0.18s ease;
+}
+
+.mp-scroll-fill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2.5px;
+  height: 0%;
   background: #D4430C;
+  border-bottom-left-radius: 9999px;
+  border-bottom-right-radius: 9999px;
+  transition: width 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mp-scroll-rail:hover .mp-scroll-track,
+  .mp-scroll-rail[data-dragging="true"] .mp-scroll-track {
+    width: 5px;
+    background: rgba(128, 128, 128, 0.22);
+  }
+
+  .mp-scroll-rail:hover .mp-scroll-fill,
+  .mp-scroll-rail[data-dragging="true"] .mp-scroll-fill {
+    width: 5px;
+  }
 }
 
 /* Sleek dark scrollbar inside CodeTerminal */
@@ -120,5 +179,91 @@ body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* First-visit Branded Lens Zoom Preloader */
+html.mp-loading,
+html.mp-loading body {
+  overflow: hidden !important;
+}
+
+.mp-preloader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #FFFFFF;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+  opacity: 1;
+  transition: opacity 0.42s cubic-bezier(0.4, 0, 0.2, 1) 0.14s;
+}
+
+html.mp-loading .mp-preloader,
+html.mp-loader-exiting .mp-preloader {
+  display: flex;
+}
+
+.mp-preloader.mp-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mp-loader-lens {
+  position: relative;
+  width: clamp(190px, 44vw, 224px);
+  height: clamp(190px, 44vw, 224px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  transform: scale(1) rotate(0deg);
+  transition:
+    transform 0.56s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.34s ease-out 0.14s;
+}
+
+.mp-preloader.mp-exiting .mp-loader-lens {
+  transform: scale(5.4) rotate(24deg);
+  opacity: 0;
+}
+
+.mp-loader-ring {
+  width: 100%;
+  height: 100%;
+  animation: mp-loader-spin 8.5s linear infinite;
+  transform-origin: center;
+}
+
+.mp-loader-core {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mp-loader-m {
+  font-family: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #141414;
+  user-select: none;
+}
+
+.mp-loader-dot {
+  color: #D4430C;
+}
+
+@keyframes mp-loader-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }

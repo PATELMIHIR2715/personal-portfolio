@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, Copy } from "lucide-react";
 import { INITIAL_PERSONAL_INFO } from "@/data/portfolioData";
 import { StickerTrail } from "@/components/ui/sticker-trail";
+import { FlowButton } from "@/components/ui/flow-button";
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
@@ -49,18 +50,12 @@ export default function Footer() {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <a
+              <FlowButton
+                text="Get in Touch"
                 href={`mailto:${INITIAL_PERSONAL_INFO.email}`}
-                className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#D4430C] hover:bg-[#B9390A] text-white font-sans text-[15px] font-medium transition-all duration-150 hover:scale-[1.02] active:scale-[0.98]"
-              >
-                <span>Get in Touch</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
-                >
-                  →
-                </span>
-              </a>
+                variant="dark-accent"
+                className="py-4 px-10 text-[15px]"
+              />
 
               <button
                 type="button"
@@ -89,7 +84,7 @@ export default function Footer() {
                 href={INITIAL_PERSONAL_INFO.github}
                 target="_blank"
                 rel="noreferrer"
-                className="font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
+                className="inline-flex items-center py-2 -my-2 font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
               >
                 GitHub
               </a>
@@ -97,7 +92,7 @@ export default function Footer() {
                 href={INITIAL_PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
+                className="inline-flex items-center py-2 -my-2 font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
               >
                 LinkedIn
               </a>
@@ -105,7 +100,7 @@ export default function Footer() {
                 href={INITIAL_PERSONAL_INFO.codechef}
                 target="_blank"
                 rel="noreferrer"
-                className="font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
+                className="inline-flex items-center py-2 -my-2 font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
               >
                 CodeChef
               </a>
@@ -113,13 +108,13 @@ export default function Footer() {
                 href={INITIAL_PERSONAL_INFO.leetcode}
                 target="_blank"
                 rel="noreferrer"
-                className="font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
+                className="inline-flex items-center py-2 -my-2 font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
               >
                 LeetCode
               </a>
               <Link
                 href="/blog"
-                className="font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
+                className="inline-flex items-center py-2 -my-2 font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
               >
                 Blog
               </Link>

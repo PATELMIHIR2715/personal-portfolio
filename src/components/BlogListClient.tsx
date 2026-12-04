@@ -35,11 +35,11 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
   return (
     <>
       {/* Minimal Category Filter Bar */}
-      <div className="flex flex-wrap items-center gap-2 pb-8">
+      <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-2 pb-6 sm:pb-8 -mx-6 px-6 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
           type="button"
           onClick={() => setSelected("All")}
-          className={`px-3.5 py-1.5 rounded-full font-mono text-[11.5px] border transition-colors ${
+          className={`shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full font-mono text-[11.5px] border transition-colors ${
             selected === "All"
               ? "bg-[#141414] text-white border-[#141414]"
               : "bg-white text-[#5C5C5C] border-[#EAEAEA] hover:border-[#141414] hover:text-[#141414]"
@@ -55,7 +55,7 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
               key={category}
               type="button"
               onClick={() => setSelected(category)}
-              className={`px-3.5 py-1.5 rounded-full font-mono text-[11.5px] border transition-colors ${
+              className={`shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full font-mono text-[11.5px] border transition-colors ${
                 active
                   ? `${CATEGORY_PILL[category]} text-[#141414] border-[#141414] font-medium`
                   : "bg-white text-[#5C5C5C] border-[#EAEAEA] hover:border-[#141414] hover:text-[#141414]"

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import ArrowFillButton from "@/components/ui/arrow-fill-button";
 
 const NAV_LINKS = [
   { label: "Work", href: "/#work", sectionId: "work" },
@@ -54,7 +55,7 @@ function scrollToSection(sectionId: string, immediate: boolean): boolean {
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
-  const [scrollHref, setScrollHref] = useState<string>("/#work");
+  const [scrollHref, setScrollHref] = useState<string>("");
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
 
@@ -64,8 +65,8 @@ export default function Navbar() {
     let rafId = 0;
     const updateActiveSection = () => {
       rafId = 0;
-      const triggerY = Math.min(180, window.innerHeight * 0.28);
-      let nextHref = "/#work";
+      const triggerY = Math.round(window.innerHeight * 0.44);
+      let nextHref = "";
 
       for (const id of SECTION_ORDER) {
         const el = document.getElementById(id);
@@ -137,7 +138,7 @@ export default function Navbar() {
         >
           <Link
             href="/"
-            className="inline-flex items-center gap-0.5 text-[#141414] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] rounded-xs"
+            className="inline-flex items-center gap-0.5 py-2 -my-2 text-[#141414] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] rounded-xs"
             aria-label="Mihir Patel Home"
           >
             <span className="font-display text-[26px] font-semibold tracking-[-0.04em] leading-none">
@@ -206,19 +207,11 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.3 }}
           >
-            <Link
+            <ArrowFillButton
+              btnText="Say hello"
               href="/#contact"
               onClick={(e) => handleHashClick(e, "/#contact", "contact")}
-              className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#141414] text-white font-sans text-[13.5px] font-medium transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <span>Say hello</span>
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
-              >
-                →
-              </span>
-            </Link>
+            />
           </motion.div>
 
           <button

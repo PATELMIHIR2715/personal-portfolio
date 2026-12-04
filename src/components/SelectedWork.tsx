@@ -3,36 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { INITIAL_PROJECTS } from "@/data/portfolioData";
+import { INITIAL_PROJECTS, PROJECT_PREVIEWS } from "@/data/portfolioData";
 import { LinkPreview } from "@/components/ui/link-preview";
-
-const PREVIEW_MAP: Record<string, { imageSrc: string; caption: string; badge: string }> = {
-  "carpool-app": {
-    imageSrc: "/previews/carpool.svg",
-    caption: "carpool-app · Redis + BullMQ",
-    badge: "50+ Endpoints",
-  },
-  "motibhai-amin": {
-    imageSrc: "/previews/motibhai.svg",
-    caption: "dol-gialib.com",
-    badge: "7-Role RBAC",
-  },
-  "custom-api-tooling": {
-    imageSrc: "/previews/devtool.svg",
-    caption: "devtool-api-proxy",
-    badge: "Mock + Notion Sync",
-  },
-  "tournament-app": {
-    imageSrc: "/previews/tournament.svg",
-    caption: "tournament-orchestrator",
-    badge: "Live Brackets",
-  },
-  "wordpress-todo-plugin": {
-    imageSrc: "/previews/systems.svg",
-    caption: "simple-todo-plugin",
-    badge: "WP AJAX API",
-  },
-};
 
 export default function SelectedWork() {
   return (
@@ -59,8 +31,9 @@ export default function SelectedWork() {
         {/* Editorial Project Rows */}
         <div className="border-t border-[#EAEAEA]">
           {INITIAL_PROJECTS.map((project, idx) => {
-            const preview = PREVIEW_MAP[project.id] || {
-              imageSrc: "/previews/systems.svg",
+            const preview = PROJECT_PREVIEWS[project.id] || {
+              imageSrc: "/previews/systems.png",
+              hoverSrc: "/previews/hover-systems.png",
               caption: project.title,
               badge: project.category,
             };
@@ -87,7 +60,8 @@ export default function SelectedWork() {
                     <LinkPreview
                       url={`/projects/${project.id}`}
                       isStatic
-                      imageSrc={preview.imageSrc}
+                      aspect="landscape"
+                      imageSrc={preview.hoverSrc}
                       caption={preview.caption}
                       badge={preview.badge}
                       className="font-display text-[24px] md:text-[28px] font-medium tracking-[-0.025em] text-[#141414] underline decoration-[#D4D4D4] group-hover:decoration-[#141414] decoration-2 underline-offset-4 transition-all"
@@ -115,7 +89,7 @@ export default function SelectedWork() {
                     ))}
                     <Link
                       href={`/projects/${project.id}`}
-                      className="inline-flex items-center gap-1.5 font-sans text-[13.5px] font-medium text-[#141414] ml-2 group-hover:text-[#D4430C] transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 py-2 -my-2 px-1 font-sans text-[13.5px] font-medium text-[#141414] ml-2 group-hover:text-[#D4430C] transition-colors whitespace-nowrap shrink-0"
                     >
                       <span>Case Study</span>
                       <span

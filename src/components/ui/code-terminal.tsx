@@ -68,7 +68,7 @@ export function CodeTerminal({
                   key={tab.filename}
                   type="button"
                   onClick={() => setActiveIdx(i)}
-                  className={`px-2.5 py-1 rounded-md font-mono text-[11px] transition-colors ${
+                  className={`px-2.5 py-1.5 rounded-md font-mono text-[11px] transition-colors ${
                     activeIdx === i
                       ? "bg-[#D4430C] text-white font-medium"
                       : "text-[#A3A3A3] hover:text-[#EFE5D3]"
@@ -87,7 +87,7 @@ export function CodeTerminal({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#262626] bg-[#111111] hover:border-[#3E3E3E] font-mono text-[11px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#262626] bg-[#111111] hover:border-[#3E3E3E] font-mono text-[11px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
             aria-label="Copy snippet"
           >
             {copied ? (

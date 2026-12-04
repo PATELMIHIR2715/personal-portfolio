@@ -285,6 +285,42 @@ export const INITIAL_EDUCATION: Education[] = [
   }
 ];
 
+export const PROJECT_PREVIEWS: Record<
+  string,
+  { imageSrc: string; hoverSrc: string; caption: string; badge: string }
+> = {
+  "carpool-app": {
+    imageSrc: "/previews/carpool.png",
+    hoverSrc: "/previews/hover-carpool.png",
+    caption: "Redis + BullMQ",
+    badge: "50+ Endpoints",
+  },
+  "motibhai-amin": {
+    imageSrc: "/previews/motibhai.png",
+    hoverSrc: "/previews/hover-motibhai.png",
+    caption: "dol-gialib.com",
+    badge: "7-Role RBAC",
+  },
+  "custom-api-tooling": {
+    imageSrc: "/previews/devtool.png",
+    hoverSrc: "/previews/hover-devtool.png",
+    caption: "Mock + Notion",
+    badge: "DX Proxy",
+  },
+  "tournament-app": {
+    imageSrc: "/previews/tournament.png",
+    hoverSrc: "/previews/hover-tournament.png",
+    caption: "Live Brackets",
+    badge: "Node + Mongo",
+  },
+  "wordpress-todo-plugin": {
+    imageSrc: "/previews/systems.png",
+    hoverSrc: "/previews/hover-systems.png",
+    caption: "WP AJAX API",
+    badge: "Admin Plugin",
+  },
+};
+
 export const PERSONAL_INFO = INITIAL_PERSONAL_INFO;
 export const SKILL_CATEGORIES = INITIAL_SKILL_CATEGORIES;
 export const EDUCATION_LIST = INITIAL_EDUCATION;

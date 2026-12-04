@@ -380,6 +380,7 @@ export default function KineticSentence() {
 const KS_CSS = `
 .ks-root {
   --ks-h: calc(100svh - 64px);
+  --ks-h: calc(100dvh - 64px);
   position: relative;
   width: 100%;
   background: #000000;

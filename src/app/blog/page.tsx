@@ -88,7 +88,7 @@ export default function BlogIndexPage() {
         <div className="max-w-[1280px] mx-auto px-6 md:px-12">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.06em] text-[#5C5C5C] hover:text-[#141414] transition-colors mb-10"
+            className="inline-flex items-center gap-2 py-2 -my-2 font-mono text-[12px] uppercase tracking-[0.06em] text-[#5C5C5C] hover:text-[#141414] transition-colors mb-10"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Portfolio</span>

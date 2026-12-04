@@ -23,6 +23,8 @@ type LinkPreviewProps = {
   caption?: string;
   badge?: string;
   isExternal?: boolean;
+  aspect?: "portrait" | "landscape";
+  side?: "top" | "bottom" | "left" | "right";
 } & (
   | { isStatic: true; imageSrc: string }
   | { isStatic?: false; imageSrc?: never }
@@ -38,6 +40,8 @@ export const LinkPreview = ({
   caption,
   badge,
   isExternal = false,
+  aspect = "portrait",
+  side = "top",
   isStatic = false,
   imageSrc = "",
 }: LinkPreviewProps) => {
@@ -101,9 +105,10 @@ export const LinkPreview = ({
       <HoverCardPrimitive.Portal>
         <HoverCardPrimitive.Content
           className="z-[90] [transform-origin:var(--radix-hover-card-content-transform-origin)]"
-          side="top"
+          side={side}
           align="center"
           sideOffset={12}
+          collisionPadding={20}
         >
           <AnimatePresence>
             {isOpen && (
@@ -123,25 +128,35 @@ export const LinkPreview = ({
                 className="rounded-2xl shadow-popover"
                 style={{ x: translateX }}
               >
-                <div className="w-[280px] rounded-2xl bg-white border border-[#EAEAEA] p-2">
-                  <div className="overflow-hidden rounded-xl bg-[#111111] aspect-[16/10] relative">
+                <div
+                  className={cn(
+                    "rounded-2xl bg-white border border-[#EAEAEA] p-2",
+                    aspect === "portrait" ? "w-[236px]" : "w-[288px]"
+                  )}
+                >
+                  <div
+                    className={cn(
+                      "overflow-hidden rounded-xl bg-[#111111] relative",
+                      aspect === "portrait" ? "aspect-[3/4]" : "aspect-[16/10]"
+                    )}
+                  >
                     <Image
                       src={src}
                       width={width}
                       height={height}
                       quality={quality}
-                      unoptimized={src.endsWith(".svg") || !isStatic}
+                      unoptimized
                       className="w-full h-full object-cover"
                       alt={caption || "Project preview"}
                     />
                   </div>
                   {(caption || badge) && (
-                    <div className="flex items-center justify-between pt-2 px-1.5 pb-0.5">
+                    <div className="flex items-center justify-between gap-2 pt-2 px-1.5 pb-0.5">
                       <span className="font-mono text-[11px] font-medium text-[#141414] truncate">
                         {caption}
                       </span>
                       {badge && (
-                        <span className="font-mono text-[11px] text-[#5C5C5C] shrink-0 ml-2">
+                        <span className="font-mono text-[11px] text-[#5C5C5C] shrink-0">
                           {badge}
                         </span>
                       )}

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline | Mihir Patel — Full Stack Developer</title>
+    <style>
+      :root {
+        --ink: #141414;
+        --muted: #5c5c5c;
+        --border: #eaeaea;
+        --paper: #fafafa;
+        --accent: #d4430c;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: #ffffff;
+        color: var(--ink);
+        font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        height: 64px;
+        border-bottom: 1px solid var(--border);
+        padding: 0 clamp(20px, 4vw, 48px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1280px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .header-wrap {
+        width: 100%;
+        border-bottom: 1px solid var(--border);
+        background: #ffffff;
+      }
+      .header-wrap header {
+        border-bottom: none;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      .brand-m {
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .brand-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: var(--accent);
+        transform: translateY(6px);
+      }
+      .status-mono {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        max-width: 1280px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 56px clamp(20px, 4vw, 48px);
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 14px;
+        border-radius: 9999px;
+        border: 1px solid var(--border);
+        background: var(--paper);
+        width: fit-content;
+        margin-bottom: 28px;
+      }
+      .pill-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: var(--accent);
+      }
+      h1 {
+        font-size: clamp(38px, 6.5vw, 76px);
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        line-height: 1.03;
+        max-width: 780px;
+        margin-bottom: 20px;
+      }
+      p.lead {
+        font-size: clamp(16px, 1.5vw, 18px);
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 560px;
+        margin-bottom: 36px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+      }
+      .btn-retry {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 46px 0 18px;
+        border-radius: 9999px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 500;
+        cursor: pointer;
+        overflow: hidden;
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+      .btn-retry:hover {
+        background: #ffffff;
+        color: var(--ink);
+      }
+      .btn-retry .circle {
+        position: absolute;
+        right: 4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px;
+        height: 30px;
+        border-radius: 9999px;
+        background: #ffffff;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 20px;
+        border-radius: 9999px;
+        border: 1px solid var(--border);
+        background: var(--paper);
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 500;
+      }
+      .btn-secondary:hover {
+        border-color: var(--ink);
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 20px clamp(20px, 4vw, 48px);
+        background: #111111;
+        color: #a3a3a3;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 12px;
+      }
+      .footer-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header-wrap">
+      <header>
+        <a href="/" class="brand" aria-label="Mihir Patel Home">
+          <span class="brand-m">M</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+        </a>
+        <span class="status-mono">OFFLINE MODE</span>
+      </header>
+    </div>
+
+    <main>
+      <div class="pill">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span class="status-mono">NETWORK · DISCONNECTED</span>
+      </div>
+
+      <h1>You’re offline right now.</h1>
+      <p class="lead">
+        This route hasn’t been cached yet. Pages you’ve already visited work offline automatically, and this screen will reload as soon as your connection returns.
+      </p>
+
+      <div class="actions">
+        <button type="button" class="btn-retry" onclick="window.location.reload()">
+          <span>Retry connection</span>
+          <span class="circle" aria-hidden="true">↻</span>
+        </button>
+        <a href="/" class="btn-secondary">
+          <span>Open cached home</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>© 2026 MIHIR PATEL · GANDHINAGAR / AHMEDABAD</span>
+        <span>LOCAL CACHE FALLBACK</span>
+      </div>
+    </footer>
+
+    <script>
+      window.addEventListener("online", function () {
+        window.location.reload();
+      });
+    </script>
+  </body>
+</html>

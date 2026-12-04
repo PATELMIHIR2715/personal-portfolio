@@ -5,7 +5,6 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: '/admin',
     },
     sitemap: 'https://patelmihir.vercel.app/sitemap.xml',
   };

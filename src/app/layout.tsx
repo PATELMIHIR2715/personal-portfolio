@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import PageLoader from "@/components/PageLoader";
+import ScrollProgressRail from "@/components/ScrollProgressRail";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { INITIAL_PERSONAL_INFO } from "@/data/portfolioData";
 
 const interTight = localFont({
@@ -188,14 +191,27 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${interTight.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${interTight.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(window.location.pathname==='/'&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('mp-loading');}}catch(e){}",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="min-h-screen flex flex-col bg-white text-[#141414] font-sans antialiased selection:bg-[#D4430C] selection:text-white">
+        <PageLoader />
+        <ScrollProgressRail />
+        <ServiceWorkerRegister />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

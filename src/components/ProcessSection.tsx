@@ -248,7 +248,7 @@ export default function ProcessSection() {
       id="process"
       onMouseMove={handleSectionMove}
       onMouseLeave={handleSectionLeave}
-      className="relative bg-[#111111] text-[#EFE5D3] py-24 md:py-32 overflow-hidden"
+      className="scroll-mt-20 sm:scroll-mt-24 relative bg-[#111111] text-[#EFE5D3] py-24 md:py-32 overflow-hidden"
     >
       {/* Subtle concentric hairline rings with mouse-driven depth parallax */}
       <div
@@ -317,7 +317,8 @@ export default function ProcessSection() {
                 url="https://www.openxcell.com"
                 isExternal
                 isStatic
-                imageSrc="/previews/systems.svg"
+                aspect="landscape"
+                imageSrc="/previews/openxcell.svg"
                 caption="openxcell.com"
                 badge="Full Stack Role"
                 className="underline decoration-[#D4430C] decoration-2 underline-offset-4 hover:text-white"

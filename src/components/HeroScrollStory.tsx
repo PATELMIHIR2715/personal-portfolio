@@ -1,7 +1,9 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import * as React from "react";
 import Link from "next/link";
+import { FlowButton } from "@/components/ui/flow-button";
 
 type CardItem = {
   id: string;
@@ -12,14 +14,14 @@ type CardItem = {
 };
 
 const CARDS: CardItem[] = [
-  { id: "carpool", title: "CarpoolApp", href: "/projects/carpool-app", src: "/previews/carpool.svg", alt: "CarpoolApp ride-sharing engine preview" },
-  { id: "motibhai", title: "Motibhai Portal", href: "/projects/motibhai-amin", src: "/previews/motibhai.svg", alt: "Motibhai Amin Award Portal preview" },
-  { id: "devtool", title: "DevTool API", href: "/projects/custom-api-tooling", src: "/previews/devtool.svg", alt: "DevTool API Proxy & Mock Engine preview" },
-  { id: "tournament", title: "Tournament App", href: "/projects/tournament-app", src: "/previews/tournament.svg", alt: "Tournament bracket system preview" },
-  { id: "systems", title: "Config UI", href: "/projects/wordpress-todo-plugin", src: "/previews/systems.svg", alt: "Config-driven React UI & RBAC preview" },
-  { id: "redis", title: "Redis Queues", href: "/blog/redis-bullmq-background-queues", src: "/previews/redis.svg", alt: "Redis & BullMQ engineering note" },
-  { id: "rbac", title: "RBAC Engine", href: "/blog/rbac-permission-architecture", src: "/previews/rbac.svg", alt: "RBAC security matrix preview" },
-  { id: "algo", title: "600+ DSA", href: "/#about", src: "/previews/algo.svg", alt: "Competitive programming & algorithms preview" },
+  { id: "carpool", title: "CarpoolApp", href: "/projects/carpool-app", src: "/previews/carpool.png", alt: "CarpoolApp ride-sharing engine preview" },
+  { id: "motibhai", title: "Motibhai Portal", href: "/projects/motibhai-amin", src: "/previews/motibhai.png", alt: "Motibhai Amin Award Portal preview" },
+  { id: "devtool", title: "DevTool API", href: "/projects/custom-api-tooling", src: "/previews/devtool.png", alt: "DevTool API Proxy & Mock Engine preview" },
+  { id: "tournament", title: "Tournament App", href: "/projects/tournament-app", src: "/previews/tournament.png", alt: "Tournament bracket system preview" },
+  { id: "systems", title: "Config UI", href: "/projects/wordpress-todo-plugin", src: "/previews/systems.png", alt: "Config-driven React UI & RBAC preview" },
+  { id: "redis", title: "Redis Queues", href: "/blog/redis-bullmq-background-queues", src: "/previews/redis.png", alt: "Redis & BullMQ engineering note" },
+  { id: "rbac", title: "RBAC Engine", href: "/blog/rbac-permission-architecture", src: "/previews/rbac.png", alt: "RBAC security matrix preview" },
+  { id: "algo", title: "600+ DSA", href: "/#about", src: "/previews/algo.png", alt: "Competitive programming & algorithms preview" },
 ];
 
 const PILE = [
@@ -313,17 +315,30 @@ export default function HeroScrollStory() {
       return clamp(-r.top / span) * units;
     };
 
-    const t0 = performance.now();
+    const hasLoader = document.documentElement.classList.contains("mp-loading");
+    let started = !hasLoader;
+    let t0 = performance.now();
     let raf = 0;
     let running = true;
     let last = t0;
 
-    const frame = (now: number) => {
-      raf = requestAnimationFrame(frame);
-      if (!running) return;
+    const onLoaderDone = () => {
+      if (started) return;
+      started = true;
+      t0 = performance.now();
+      last = t0;
+    };
+    window.addEventListener("mp:loader-done", onLoaderDone);
+    const safetyTimer = hasLoader ? window.setTimeout(onLoaderDone, 2600) : 0;
+
+    const renderFrame = (now: number) => {
+      if (!started) {
+        t0 = now;
+        last = now;
+      }
       const dt = Math.min(64, now - last);
       last = now;
-      const t = intro ? now - t0 : 1e9;
+      const t = intro ? (started ? now - t0 : 0) : 1e9;
       const k = reduce || first ? 1 : 1 - Math.pow(1 - 0.13, dt / 16.7);
       first = false;
 
@@ -511,6 +526,13 @@ export default function HeroScrollStory() {
     } else {
       chars.forEach((_, i) => setSlot(i, 0, true));
     }
+    renderFrame(t0);
+    stageA.classList.add("gf-ready");
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      if (!running) return;
+      renderFrame(now);
+    };
     raf = requestAnimationFrame(frame);
 
     const ro = new ResizeObserver(onResize);
@@ -527,6 +549,8 @@ export default function HeroScrollStory() {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      window.removeEventListener("mp:loader-done", onLoaderDone);
+      if (safetyTimer) window.clearTimeout(safetyTimer);
     };
   }, [chars]);
 
@@ -619,9 +643,27 @@ export default function HeroScrollStory() {
               engineers fast, expressive React interfaces and scalable
               Node/PostgreSQL systems.
             </p>
-            <a className="gf-pill gf-cta" href="#work" style={D(9)}>
-              View all work <b aria-hidden="true">→</b>
-            </a>
+            <span className="gf-cta" style={D(9)}>
+              <FlowButton
+                text="View all work"
+                href="#work"
+                variant="light"
+                onClick={(e) => {
+                  const target = document.getElementById("work");
+                  if (!target) return;
+                  e.preventDefault();
+                  const lenis = (window as unknown as { __lenis?: { resize: () => void; scrollTo: (t: number, opts?: object) => void } }).__lenis;
+                  const mt = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+                  const y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - mt));
+                  if (lenis) {
+                    lenis.resize();
+                    lenis.scrollTo(y, { duration: 0.9 });
+                  } else {
+                    window.scrollTo({ top: y, behavior: "smooth" });
+                  }
+                }}
+              />
+            </span>
           </div>
 
           {/* Scene 4 Full-Screen Sky Panel & 3D Device Dive */}
@@ -655,6 +697,7 @@ export default function HeroScrollStory() {
 const HERO_CSS = `
 .gf-root {
   --gf-h: calc(100svh - 64px);
+  --gf-h: calc(100dvh - 64px);
   --gut: clamp(16px, 2.8vw, 40px);
   position: relative;
   width: 100%;
@@ -793,6 +836,13 @@ const HERO_CSS = `
   box-shadow: 0 1px 1px rgba(0,0,0,0.08), 0 18px 36px -14px rgba(0,0,0,0.28);
   will-change: transform;
   backface-visibility: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease-out;
+}
+.gf-stageA.gf-ready .gf-card {
+  opacity: 1;
+  visibility: visible;
 }
 .gf-card img {
   width: 100%;
@@ -924,6 +974,7 @@ const HERO_CSS = `
 .gf-h2wrap .gf-cta {
   display: inline-flex;
   margin-top: 20px;
+  pointer-events: auto;
 }
 .gf-panel {
   position: absolute;

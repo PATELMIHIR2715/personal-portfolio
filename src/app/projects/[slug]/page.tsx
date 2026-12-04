@@ -12,20 +12,12 @@ import {
   Lock,
 } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
-import { INITIAL_PROJECTS } from "@/data/portfolioData";
+import { INITIAL_PROJECTS, PROJECT_PREVIEWS } from "@/data/portfolioData";
 import { PROJECT_CASE_STUDIES } from "@/data/projectCaseStudies";
 import { BLOG_POSTS } from "@/data/blogData";
 import { CodeTerminal } from "@/components/ui/code-terminal";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
-const PREVIEW_MAP: Record<string, string> = {
-  "carpool-app": "/previews/carpool.svg",
-  "motibhai-amin": "/previews/motibhai.svg",
-  "custom-api-tooling": "/previews/devtool.svg",
-  "tournament-app": "/previews/tournament.svg",
-  "wordpress-todo-plugin": "/previews/systems.svg",
-};
 
 const SITE_URL = "https://patelmihir.vercel.app";
 
@@ -105,7 +97,7 @@ export default async function ProjectCaseStudyPage({
     INITIAL_PROJECTS[
       (currentIdx - 1 + INITIAL_PROJECTS.length) % INITIAL_PROJECTS.length
     ];
-  const previewSrc = PREVIEW_MAP[project.id] || "/previews/systems.svg";
+  const previewSrc = PROJECT_PREVIEWS[project.id]?.imageSrc || "/previews/systems.png";
   const extra = PROJECT_CASE_STUDIES[project.id];
   const relatedPosts = (extra?.relatedPostSlugs ?? [])
     .map((postSlug) => BLOG_POSTS.find((p) => p.slug === postSlug))
@@ -152,7 +144,7 @@ export default async function ProjectCaseStudyPage({
           <div className="max-w-[1280px] mx-auto px-6 md:px-12">
             <Link
               href="/#work"
-              className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.06em] text-[#5C5C5C] hover:text-[#141414] transition-colors mb-10"
+              className="inline-flex items-center gap-2 py-2 -my-2 font-mono text-[12px] uppercase tracking-[0.06em] text-[#5C5C5C] hover:text-[#141414] transition-colors mb-10"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Selected Work</span>
@@ -426,7 +418,7 @@ export default async function ProjectCaseStudyPage({
 
               <Link
                 href={`/projects/${prevProject.id}`}
-                className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#5C5C5C] hover:text-[#141414] transition-colors px-1"
+                className="inline-flex items-center gap-2 py-2 -my-2 font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#5C5C5C] hover:text-[#141414] transition-colors px-1"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Previous: {prevProject.title}</span>
