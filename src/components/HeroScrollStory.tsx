@@ -613,7 +613,10 @@ export default function HeroScrollStory() {
               </span>
             </h2>
             <p className="gf-sub" style={D(8)}>
-              Mihir Patel engineers fast, expressive React interfaces and scalable
+              <strong className="font-semibold text-[#141414] underline decoration-[#D4430C]/85 decoration-2 underline-offset-4">
+                Mihir Patel
+              </strong>{" "}
+              engineers fast, expressive React interfaces and scalable
               Node/PostgreSQL systems.
             </p>
             <a className="gf-pill gf-cta" href="#work" style={D(9)}>
