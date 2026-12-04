@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
@@ -15,13 +16,22 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const pathname = usePathname();
+  const prefersReduced = useReducedMotion();
+
+  const isRouteActive = (href: string) => {
+    if (href === "/blog") return pathname === "/blog" || pathname.startsWith("/blog/");
+    if (href === "/#work") return pathname.startsWith("/projects/");
+    return false;
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#EAEAEA]">
       <div className="max-w-[1280px] mx-auto px-6 md:px-12 min-h-[64px] flex items-center justify-between gap-6">
         {/* Left: Bold geometric monogram "M." */}
         <motion.div
-          initial={{ opacity: 0, y: -6 }}
+          initial={prefersReduced ? false : { opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
         >
@@ -40,29 +50,61 @@ export default function Navbar() {
           </Link>
         </motion.div>
 
-        {/* Center: Clean text links */}
-        <nav aria-label="Primary navigation" className="hidden sm:flex items-center gap-8">
-          {NAV_LINKS.map((item, idx) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.05 * (idx + 1) }}
-            >
-              <Link
-                href={item.href}
-                className="font-sans text-[14px] font-medium text-[#5C5C5C] hover:text-[#141414] transition-colors duration-150"
+        {/* Center: Clean links with shared sliding pill & M. orange dot indicator */}
+        <nav
+          aria-label="Primary navigation"
+          onMouseLeave={() => setHoveredHref(null)}
+          className="hidden sm:flex items-center gap-1.5"
+        >
+          {NAV_LINKS.map((item, idx) => {
+            const active = isRouteActive(item.href);
+            const isHighlighted = hoveredHref ? hoveredHref === item.href : active;
+
+            return (
+              <motion.div
+                key={item.label}
+                initial={prefersReduced ? false : { opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.05 * (idx + 1) }}
               >
-                {item.label}
-              </Link>
-            </motion.div>
-          ))}
+                <Link
+                  href={item.href}
+                  onMouseEnter={() => setHoveredHref(item.href)}
+                  onFocus={() => setHoveredHref(item.href)}
+                  onBlur={() => setHoveredHref(null)}
+                  className={`relative inline-flex items-center px-3.5 py-1.5 rounded-full font-sans text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] ${
+                    isHighlighted ? "text-[#141414]" : "text-[#5C5C5C] hover:text-[#141414]"
+                  }`}
+                >
+                  {isHighlighted && (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      aria-hidden="true"
+                      transition={
+                        prefersReduced
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 420, damping: 32 }
+                      }
+                      className="absolute inset-0 rounded-full bg-[#F3F3F3] border border-[#EAEAEA]/80 -z-10"
+                    />
+                  )}
+                  <span className="relative">{item.label}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-1/2 -translate-x-1/2 -bottom-[1px] w-1 h-1 rounded-full bg-[#D4430C] transition-all duration-200 ${
+                      isHighlighted ? "opacity-100 scale-100" : "opacity-0 scale-0"
+                    }`}
+                  />
+                </Link>
+              </motion.div>
+            );
+          })}
         </nav>
 
         {/* Right: Rounded pill CTA + mobile trigger */}
         <div className="flex items-center gap-3">
           <motion.div
-            initial={{ opacity: 0, y: -6 }}
+            initial={prefersReduced ? false : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.3 }}
           >
