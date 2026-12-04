@@ -117,17 +117,14 @@ export default function Navbar() {
                     }
                   }}
                   aria-current={activeHref === item.href ? "page" : undefined}
-                  className={`relative inline-flex flex-col items-center py-1 font-sans text-[14px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] rounded-xs ${
+                  data-label={item.label}
+                  className={`relative inline-flex flex-col items-center py-1 font-sans text-[14px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] rounded-xs after:content-[attr(data-label)] after:h-0 after:font-semibold after:invisible after:overflow-hidden after:select-none after:pointer-events-none ${
                     isHighlighted
                       ? "text-[#141414] font-semibold"
                       : "text-[#5C5C5C] font-medium hover:text-[#141414]"
                   }`}
                 >
                   <span>{item.label}</span>
-                  {/* Invisible bold copy reserves width to prevent layout shift */}
-                  <span aria-hidden="true" className="h-0 font-semibold invisible select-none">
-                    {item.label}
-                  </span>
                   {isHighlighted && (
                     <motion.span
                       layoutId="navbar-bottom-border"
