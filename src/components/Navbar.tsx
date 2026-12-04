@@ -50,11 +50,11 @@ export default function Navbar() {
           </Link>
         </motion.div>
 
-        {/* Center: Clean links with shared sliding pill & M. orange dot indicator */}
+        {/* Center: Clean text links with animated sliding bottom border */}
         <nav
           aria-label="Primary navigation"
           onMouseLeave={() => setHoveredHref(null)}
-          className="hidden sm:flex items-center gap-1.5"
+          className="hidden sm:flex items-center gap-8"
         >
           {NAV_LINKS.map((item, idx) => {
             const active = isRouteActive(item.href);
@@ -72,29 +72,29 @@ export default function Navbar() {
                   onMouseEnter={() => setHoveredHref(item.href)}
                   onFocus={() => setHoveredHref(item.href)}
                   onBlur={() => setHoveredHref(null)}
-                  className={`relative inline-flex items-center px-3.5 py-1.5 rounded-full font-sans text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] ${
-                    isHighlighted ? "text-[#141414]" : "text-[#5C5C5C] hover:text-[#141414]"
+                  className={`relative inline-flex flex-col items-center py-1 font-sans text-[14px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] rounded-xs ${
+                    isHighlighted
+                      ? "text-[#141414] font-semibold"
+                      : "text-[#5C5C5C] font-medium hover:text-[#141414]"
                   }`}
                 >
+                  <span>{item.label}</span>
+                  {/* Invisible bold copy reserves width to prevent layout shift */}
+                  <span aria-hidden="true" className="h-0 font-semibold invisible select-none">
+                    {item.label}
+                  </span>
                   {isHighlighted && (
                     <motion.span
-                      layoutId="navbar-active-pill"
+                      layoutId="navbar-bottom-border"
                       aria-hidden="true"
                       transition={
                         prefersReduced
                           ? { duration: 0 }
-                          : { type: "spring", stiffness: 420, damping: 32 }
+                          : { type: "spring", stiffness: 460, damping: 34 }
                       }
-                      className="absolute inset-0 rounded-full bg-[#F3F3F3] border border-[#EAEAEA]/80 -z-10"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#D4430C]"
                     />
                   )}
-                  <span className="relative">{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`absolute left-1/2 -translate-x-1/2 -bottom-[1px] w-1 h-1 rounded-full bg-[#D4430C] transition-all duration-200 ${
-                      isHighlighted ? "opacity-100 scale-100" : "opacity-0 scale-0"
-                    }`}
-                  />
                 </Link>
               </motion.div>
             );
