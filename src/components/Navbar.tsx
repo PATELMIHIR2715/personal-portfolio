@@ -1,30 +1,70 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
-  { label: "Work", href: "/#work" },
-  { label: "Process", href: "/#process" },
-  { label: "About", href: "/#about" },
-  { label: "Notes", href: "/#notes" },
-  { label: "Blog", href: "/blog" },
+  { label: "Work", href: "/#work", sectionId: "work" },
+  { label: "Process", href: "/#process", sectionId: "process" },
+  { label: "About", href: "/#about", sectionId: "about" },
+  { label: "Notes", href: "/#notes", sectionId: "notes" },
+  { label: "Blog", href: "/blog", sectionId: null },
 ];
+
+const SECTION_ORDER = ["notes", "about", "process", "work"] as const;
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const [scrollHref, setScrollHref] = useState<string>("/#work");
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
 
-  const isRouteActive = (href: string) => {
-    if (href === "/blog") return pathname === "/blog" || pathname.startsWith("/blog/");
-    if (href === "/#work") return pathname.startsWith("/projects/");
-    return false;
-  };
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    let rafId = 0;
+    const updateActiveSection = () => {
+      rafId = 0;
+      const triggerY = Math.min(180, window.innerHeight * 0.28);
+      let nextHref = "/#work";
+
+      for (const id of SECTION_ORDER) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= triggerY) {
+          nextHref = `/#${id}`;
+          break;
+        }
+      }
+
+      setScrollHref((prev) => (prev === nextHref ? prev : nextHref));
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
+
+  const activeHref = (() => {
+    if (pathname === "/blog" || pathname.startsWith("/blog/")) return "/blog";
+    if (pathname.startsWith("/projects/")) return "/#work";
+    if (pathname === "/") return scrollHref;
+    return "";
+  })();
 
   return (
     <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#EAEAEA]">
@@ -50,15 +90,14 @@ export default function Navbar() {
           </Link>
         </motion.div>
 
-        {/* Center: Clean text links with animated sliding bottom border */}
+        {/* Center: Clean text links with scroll-spy & sliding bottom border */}
         <nav
           aria-label="Primary navigation"
           onMouseLeave={() => setHoveredHref(null)}
           className="hidden sm:flex items-center gap-8"
         >
           {NAV_LINKS.map((item, idx) => {
-            const active = isRouteActive(item.href);
-            const isHighlighted = hoveredHref ? hoveredHref === item.href : active;
+            const isHighlighted = (hoveredHref ?? activeHref) === item.href;
 
             return (
               <motion.div
@@ -72,6 +111,12 @@ export default function Navbar() {
                   onMouseEnter={() => setHoveredHref(item.href)}
                   onFocus={() => setHoveredHref(item.href)}
                   onBlur={() => setHoveredHref(null)}
+                  onClick={() => {
+                    if (pathname === "/" && item.sectionId) {
+                      setScrollHref(item.href);
+                    }
+                  }}
+                  aria-current={activeHref === item.href ? "page" : undefined}
                   className={`relative inline-flex flex-col items-center py-1 font-sans text-[14px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] rounded-xs ${
                     isHighlighted
                       ? "text-[#141414] font-semibold"
@@ -150,7 +195,11 @@ export default function Navbar() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="py-2 font-sans text-[16px] font-medium text-[#141414] border-b border-[#F2F2F2] last:border-none"
+                  className={`py-2 font-sans text-[16px] border-b border-[#F2F2F2] last:border-none ${
+                    activeHref === item.href
+                      ? "font-semibold text-[#D4430C]"
+                      : "font-medium text-[#141414]"
+                  }`}
                 >
                   {item.label}
                 </Link>
