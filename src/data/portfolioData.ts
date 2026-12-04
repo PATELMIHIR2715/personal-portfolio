@@ -2,13 +2,10 @@ export interface Experience {
   id: string;
   role: string;
   company: string;
-  product?: string;
-  productUrl?: string;
   location: string;
   period: string;
   description: string[];
   skills: string[];
-  featured?: boolean;
 }
 
 export interface Project {
@@ -22,22 +19,12 @@ export interface Project {
   highlights: string[];
   github?: string;
   live?: string;
-  architectureHighlights?: string[];
   featured: boolean;
 }
 
 export interface SkillCategory {
   category: string;
-  skills: { name: string; level?: 'Advanced' | 'Proficient' | 'Familiar'; icon?: string }[];
-}
-
-export interface Service {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-  active: boolean;
-  deliverables: string[];
+  skills: { name: string; level?: 'Advanced' | 'Proficient' | 'Familiar' }[];
 }
 
 export interface Education {
@@ -50,53 +37,71 @@ export interface Education {
   details?: string[];
 }
 
-export const PERSONAL_INFO = {
+export interface PersonalInfo {
+  name: string;
+  title: string;
+  shortBio: string;
+  longAbout: string;
+  location: string;
+  email: string;
+  phone: string;
+  resumePath: string;
+  photoPath: string;
+  github: string;
+  linkedin: string;
+  leetcode: string;
+  codechef: string;
+  socials: {
+    github: string;
+    linkedin: string;
+    leetcode: string;
+    codechef: string;
+  };
+  yearsExp: string;
+  dsaSolved: string;
+  codechefRating: string;
+}
+
+export const INITIAL_PERSONAL_INFO: PersonalInfo = {
   name: "Mihir Patel",
-  handle: "patelmihir2715",
   title: "Full Stack Developer",
-  tagline: "Building scalable production systems end-to-end — from high-performance React interfaces to resilient Node.js / Postgres backends.",
-  shortBio: "Full-stack developer building production systems end-to-end — from React interfaces to Node/Postgres backends — with a competitive programmer's obsession for clean, optimized solutions.",
-  longAbout: `Mihir is a Full Stack Developer currently building crypto payment infrastructure for Speed at OpenXcell. His recent work includes engineering Know Your Business (KYB) identity verification pipelines and leading the migration from Persona to Sumsub. Outside of work, he architects full-stack systems from scratch — including a BlaBlaCar-style carpooling platform with real-time WebSockets, background job queues, and automated payment flows. As a 2★ CodeChef competitive programmer with 600+ DSA problems solved, he brings a rigorous, optimization-minded engineering approach to every feature he owns.`,
+  shortBio: "Full Stack Developer building web applications and backend systems with React.js, TypeScript, Node.js, and PostgreSQL — focused on scalable architecture and clean code.",
+  longAbout: "Mihir is a Full Stack Developer currently at OpenXcell, where he works across the stack on web applications and payment infrastructure. He focuses on building responsive React interfaces, secure Node.js APIs, Role-Based Access Control (RBAC) permission systems, and scalable database schemas. Outside of work, he builds full-stack systems from scratch — including a real-time carpooling platform with WebSockets and background queues — and practices competitive programming with 600+ DSA problems solved.",
   location: "Gandhinagar / Ahmedabad, Gujarat, India",
   email: "patelmihir2712005@gmail.com",
   phone: "+91 8160628914",
   resumePath: "/MihirPatel_Resume.docx",
-  photoPath: "/mihir-photo.png",
+  photoPath: "/mihir-avatar.png",
+  github: "https://github.com/PATELMIHIR2715",
+  linkedin: "https://www.linkedin.com/in/patelmihir2715/",
+  leetcode: "https://leetcode.com/u/patelmihir/",
+  codechef: "https://www.codechef.com/users/patelmihir2715",
   socials: {
     github: "https://github.com/PATELMIHIR2715",
     linkedin: "https://www.linkedin.com/in/patelmihir2715/",
     leetcode: "https://leetcode.com/u/patelmihir/",
     codechef: "https://www.codechef.com/users/patelmihir2715",
   },
-  stats: {
-    yearsExp: "2+",
-    dsaSolved: "600+",
-    codechefRating: "1410 (2★)",
-    highestRating: "1542",
-    contests: "19",
-    merchantsServed: "550+",
-  }
+  yearsExp: "2+",
+  dsaSolved: "600+",
+  codechefRating: "1410 (2★)",
 };
 
-export const EXPERIENCES: Experience[] = [
+export const INITIAL_EXPERIENCES: Experience[] = [
   {
-    id: "openxcell-speed",
+    id: "openxcell",
     role: "Full Stack Developer",
     company: "OpenXcell",
-    product: "Speed (tryspeed.com)",
-    productUrl: "https://www.tryspeed.com",
     location: "Ahmedabad, India",
     period: "Aug 2025 – Present",
-    featured: true,
     description: [
-      "Built and maintained full-stack features for Speed — a Bitcoin & stablecoin payment processor trusted by 550+ merchants across 190+ countries.",
-      "Engineered Know Your Business (KYB) verification system integrating Sumsub SDK — handling 4 verification states (pending, verified, rejected, in-review) for 500+ businesses.",
-      "Led migration from Persona to Sumsub KYB provider — rebuilt verification flow with mapper-driven architecture, accordion expansion logic, and cross-origin iframe handling.",
-      "Architected config-driven form builder system using FIELD_DEFS and FIELD_RENDERERS registry pattern — reduced form development time by 40% across the platform.",
-      "Developed internal API developer tooling platform (Hoppscotch fork) with mock API engine, proxy layer, and Notion sync — adopted by the entire frontend team.",
-      "Optimized React components using useCallback, useMemo, and constant extraction — improved rendering performance across KYB and dashboard modules."
+      "Engineered full-stack features for production web applications handling real-time data using React.js, TypeScript, Node.js, and PostgreSQL.",
+      "Developed Role-Based Access Control (RBAC) authorization engines, secure user permission matrices, and compliant onboarding flows.",
+      "Architected config-driven UI component systems reducing form development time across teams.",
+      "Built developer tooling for internal API testing, proxy requests, and documentation sync.",
+      "Optimized React component rendering performance and implemented clean state management."
     ],
-    skills: ["React.js", "TypeScript", "Node.js", "PostgreSQL", "Sumsub SDK", "KYB Flows", "Formik", "Zod", "REST APIs"]
+    skills: ["React.js", "TypeScript", "Node.js", "PostgreSQL", "REST APIs", "Formik", "Zod"]
   },
   {
     id: "panarait",
@@ -105,12 +110,11 @@ export const EXPERIENCES: Experience[] = [
     location: "Ahmedabad, India",
     period: "Nov 2024 – Apr 2025",
     description: [
-      "Contributed to frontend and backend features of live production application serving 1000+ active users.",
-      "Built 10+ reusable React components reducing development time by ~30% across modules.",
-      "Integrated REST APIs and implemented form validation improving data consistency across the platform.",
-      "Delivered pixel-perfect UI from Figma designs across 10+ modules maintaining design system consistency."
+      "Contributed to frontend and backend features of live production web applications.",
+      "Built reusable React component libraries reducing development cycles across modules.",
+      "Integrated REST APIs and implemented strict input validation ensuring data consistency."
     ],
-    skills: ["React.js", "Material UI", "TypeScript", "REST APIs", "Figma", "Git"]
+    skills: ["React.js", "Material UI", "TypeScript", "REST APIs", "Git"]
   },
   {
     id: "freelance",
@@ -119,52 +123,44 @@ export const EXPERIENCES: Experience[] = [
     location: "Remote",
     period: "Jan 2024 – Nov 2024",
     description: [
-      "Delivered 2 production web applications for government and publishing clients — both live and actively used.",
-      "Built Motibhai Amin Award System (dol-gialib.com) for Gujarat Government State Library with 7 user roles, 9 award categories, and automated PDF/Excel reporting.",
-      "Managed complete project lifecycle — requirement gathering, system design, development, deployment, and client handover."
+      "Delivered production web applications for government and publishing clients.",
+      "Built Motibhai Amin Award System (dol-gialib.com) for Gujarat Government State Library with multi-role RBAC and automated PDF reporting.",
+      "Managed end-to-end development lifecycle from system design to client deployment."
     ],
-    skills: ["React.js", "Node.js", "MongoDB", "Express", "JWT", "RBAC", "PDF Generation"]
+    skills: ["React.js", "Node.js", "MongoDB", "Express", "JWT", "RBAC"]
   }
 ];
 
-export const PROJECTS: Project[] = [
+export const INITIAL_PROJECTS: Project[] = [
   {
     id: "carpool-app",
     title: "CarpoolApp",
-    subtitle: "Full-Stack Ride Sharing & Logistics Platform",
-    tagline: "BlaBlaCar-style platform with real-time WebSockets, background job queues, Redis OTP verification, and multi-role RBAC.",
+    subtitle: "Ride Sharing & Logistics Platform",
+    tagline: "BlaBlaCar-style full-stack platform with real-time WebSockets, background queues, and Redis OTP boarding.",
     category: "Flagship",
     stack: ["Node.js", "TypeScript", "React.js", "PostgreSQL", "Prisma", "Redis", "Socket.io", "BullMQ", "Docker", "GitHub Actions"],
-    description: "A production-grade carpooling web application built to solve real-world transit sharing. Designed with a 9-table relational schema, role-based access control for 3 user types (Driver, Passenger, Admin), and automated background job processing.",
+    description: "A production-grade ride sharing web app built with a 9-table PostgreSQL schema, multi-role RBAC for Drivers, Passengers, and Admins, and automated background job processing.",
     highlights: [
-      "50+ REST API endpoints with RBAC enforcement for Drivers, Passengers, and Admins",
-      "Real-time chat & seat updates via Socket.io with JWT socket auth, typing indicators, and read receipts",
-      "OTP-based boarding system stored in Redis (10-min auto-expiry) delivered asynchronously via BullMQ",
-      "Automated trip lifecycle cron jobs handling status transitions, waitlist auto-booking, and stale booking cleanup",
-      "6-stage automated CI/CD pipeline with GitHub Actions (lint, type-check, security scan, test, deploy, health check)"
-    ],
-    architectureHighlights: [
-      "Relational 9-table Prisma PostgreSQL schema",
-      "BullMQ Queue Worker for emails & notification jobs",
-      "Redis memory store for caching & rate limiting",
-      "Razorpay webhook payment flow"
+      "50+ REST API endpoints with role-based authorization",
+      "Real-time chat and seat updates via Socket.io with JWT socket auth",
+      "Redis-stored OTP boarding system with BullMQ queue delivery",
+      "Cron job automation for trip lifecycles and waitlist auto-booking"
     ],
     github: "https://github.com/PATELMIHIR2715/CarPooling-Backend",
     featured: true
   },
   {
     id: "motibhai-amin",
-    title: "Motibhai Amin Award System",
-    subtitle: "Government Library Automation Portal",
+    title: "Motibhai Amin Award Portal",
+    subtitle: "Gujarat State Library System",
     tagline: "Live production portal built for Gujarat Government State Library automating evaluation across 9 categories.",
     category: "Freelance",
     stack: ["React.js", "Node.js", "Material UI", "MongoDB", "JWT", "Express.js"],
-    description: "Government award management web system serving 10–15 registered public libraries across Gujarat. Completely digitized the evaluation and ranking procedure.",
+    description: "Government award management web application serving public libraries across Gujarat, digitizing the evaluation and ranking procedure.",
     highlights: [
-      "7 distinct user roles with fine-grained RBAC and JWT access/refresh token authentication",
-      "Automated ranking engine evaluating libraries across 9 criteria, eliminating manual scoring",
-      "City-wise and yearly data entry with automated PDF and Excel report generation",
-      "Live and actively used by Gujarat State Library department (dol-gialib.com)"
+      "7 distinct user roles with fine-grained RBAC and JWT authentication",
+      "Automated evaluation engine ranking libraries across 9 categories",
+      "Automated PDF and Excel report generation for government reporting"
     ],
     live: "http://dol-gialib.com",
     featured: true
@@ -172,16 +168,15 @@ export const PROJECTS: Project[] = [
   {
     id: "custom-api-tooling",
     title: "DevTool API Platform",
-    subtitle: "Hoppscotch Fork & Internal Developer Suite",
-    tagline: "Custom Postman alternative with mock API engine, proxy execution layer, and Notion documentation sync.",
+    subtitle: "Internal Developer Suite",
+    tagline: "Postman alternative with mock API engine, proxy execution layer, and Notion documentation sync.",
     category: "Developer Tooling",
-    stack: ["React.js", "TypeScript", "Node.js", "Express", "Proxy Layer", "Notion API"],
-    description: "Built to streamline developer experience (DX) and API testing for internal team workflows without relying on third-party SaaS limits.",
+    stack: ["React.js", "TypeScript", "Node.js", "Express", "Proxy Layer"],
+    description: "Built to streamline developer experience (DX) and API testing for internal team workflows.",
     highlights: [
       "Mock API engine with dynamic payload generation",
-      "CORS-bypassing node proxy execution layer",
-      "Bi-directional Notion documentation sync",
-      "Adopted by frontend team at OpenXcell"
+      "CORS-bypassing Node proxy execution layer",
+      "Notion documentation synchronization"
     ],
     featured: true
   },
@@ -189,14 +184,13 @@ export const PROJECTS: Project[] = [
     id: "tournament-app",
     title: "Tournament Management System",
     subtitle: "Admin Panel & API Engine",
-    tagline: "End-to-end esports/sports tournament orchestrator for match scheduling, team tracking, and live results.",
+    tagline: "End-to-end tournament orchestrator for match scheduling, team tracking, and live results.",
     category: "Full Stack",
-    stack: ["JavaScript", "Node.js", "Express", "MongoDB", "React Dashboard"],
-    description: "Complete backend API and admin dashboard pairing for managing multi-stage tournament brackets, user registrations, and score updating.",
+    stack: ["JavaScript", "Node.js", "Express", "MongoDB", "React"],
+    description: "Complete backend API and admin dashboard pairing for managing multi-stage tournament brackets and score updating.",
     highlights: [
-      "Tournament creation, team roster handling, and match bracket generation",
-      "Live result tracking and match score submission",
-      "Admin dashboard with user management and metric monitoring"
+      "Tournament creation and match bracket generation",
+      "Live result tracking and match score submission"
     ],
     github: "https://github.com/PATELMIHIR2715/Tournament-App-Backend",
     featured: false
@@ -205,72 +199,67 @@ export const PROJECTS: Project[] = [
     id: "wordpress-todo-plugin",
     title: "Admin To-Do Plugin",
     subtitle: "Lightweight WordPress Admin Tool",
-    tagline: "PHP-based WordPress plugin for managing administrative tasks directly inside the WP dashboard.",
+    tagline: "PHP-based WordPress plugin for managing tasks inside the WP dashboard.",
     category: "Plugin",
-    stack: ["PHP", "WordPress API", "JavaScript", "CSS3"],
-    description: "Personal workflow optimization plugin demonstrating modular extension capability outside the JavaScript ecosystem.",
+    stack: ["PHP", "WordPress API", "JavaScript"],
+    description: "Personal workflow optimization plugin demonstrating modular extension capability.",
     highlights: [
       "Seamless integration with WP Admin menu",
-      "AJAX task updates without page reloads",
-      "Clean lightweight database schema"
+      "AJAX task updates without page reloads"
     ],
     github: "https://github.com/PATELMIHIR2715/simple-todo-plugin",
     featured: false
   }
 ];
 
-export const SKILL_CATEGORIES: SkillCategory[] = [
+export const INITIAL_SKILL_CATEGORIES: SkillCategory[] = [
   {
-    category: "Frontend",
+    category: "Frontend Development",
     skills: [
       { name: "React.js", level: "Advanced" },
       { name: "TypeScript", level: "Advanced" },
       { name: "Next.js", level: "Proficient" },
       { name: "Tailwind CSS", level: "Advanced" },
       { name: "Material UI", level: "Proficient" },
-      { name: "HTML5 / CSS3 / ES6+", level: "Advanced" },
       { name: "Formik & Zod", level: "Proficient" }
     ]
   },
   {
-    category: "Backend",
+    category: "Backend & Databases",
     skills: [
-      { name: "Node.js", level: "Advanced" },
-      { name: "Express.js", level: "Advanced" },
-      { name: "PostgreSQL", level: "Proficient" },
+      { name: "Node.js & Express", level: "Advanced" },
+      { name: "PostgreSQL & SQL", level: "Advanced" },
       { name: "Prisma ORM", level: "Proficient" },
-      { name: "Redis", level: "Proficient" },
-      { name: "Socket.io", level: "Proficient" },
-      { name: "BullMQ Queue", level: "Proficient" },
+      { name: "Redis Caching", level: "Proficient" },
+      { name: "Socket.io WebSockets", level: "Proficient" },
+      { name: "BullMQ Job Queues", level: "Proficient" },
       { name: "MongoDB", level: "Proficient" }
     ]
   },
   {
-    category: "Architecture & DevOps",
+    category: "Architecture & Tools",
     skills: [
       { name: "REST API Design", level: "Advanced" },
       { name: "Role-Based Access Control (RBAC)", level: "Advanced" },
-      { name: "KYB / KYC Verification Systems", level: "Advanced" },
+      { name: "SDK & API Integrations", level: "Advanced" },
+      { name: "Git & GitHub", level: "Advanced" },
       { name: "Docker", level: "Familiar" },
-      { name: "GitHub Actions (CI/CD)", level: "Proficient" },
-      { name: "Vercel & Render", level: "Proficient" },
-      { name: "Supabase & Razorpay", level: "Proficient" }
+      { name: "GitHub Actions (CI/CD)", level: "Proficient" }
     ]
   },
   {
     category: "Languages & Problem Solving",
     skills: [
-      { name: "JavaScript (ESNext)", level: "Advanced" },
-      { name: "TypeScript", level: "Advanced" },
+      { name: "JavaScript / TypeScript", level: "Advanced" },
       { name: "Java", level: "Proficient" },
       { name: "C++", level: "Proficient" },
-      { name: "SQL", level: "Advanced" },
-      { name: "PHP", level: "Familiar" }
+      { name: "PHP", level: "Familiar" },
+      { name: "Data Structures & Algorithms", level: "Advanced" }
     ]
   }
 ];
 
-export const EDUCATION_LIST: Education[] = [
+export const INITIAL_EDUCATION: Education[] = [
   {
     degree: "B.E. in Computer Engineering",
     institution: "LDRP Institute of Technology & Research (LDRP-ITR)",
@@ -278,8 +267,8 @@ export const EDUCATION_LIST: Education[] = [
     period: "2023 – 2026",
     grade: "CGPA: 7.9",
     details: [
-      "Completed Degree in Computer Engineering while working full-time in industry.",
-      "Specialization in Data Structures, Algorithms, Operating Systems, Database Management Systems, and Software Architecture."
+      "Completed Bachelor's Degree in Computer Engineering.",
+      "Specialized in Data Structures, Software Architecture, and Database Systems."
     ]
   },
   {
@@ -288,37 +277,16 @@ export const EDUCATION_LIST: Education[] = [
     university: "Gujarat Technological University (GTU)",
     period: "2020 – 2023",
     grade: "SPI: 9.39 / 10",
-    rank: "ACPC State Rank: 531 in Gujarat",
+    rank: "ACPC Rank: 531 in Gujarat",
     details: [
-      "Consistently top academic performer across all 6 semesters.",
-      "Secured 531st rank in Gujarat ACPC DtoD admission out of thousands of applicants state-wide."
+      "Top academic performer across all 6 semesters.",
+      "Secured 531st rank in Gujarat ACPC DtoD admission state-wide."
     ]
   }
 ];
 
-export const INITIAL_SERVICES: Service[] = [
-  {
-    id: "fullstack-web-dev",
-    title: "Full Stack Web Application Development",
-    description: "End-to-end custom web applications built with React, Next.js, Node.js, and PostgreSQL or MongoDB.",
-    icon: "Code2",
-    active: true,
-    deliverables: ["Responsive React/Next frontend", "Secure Node/Express REST & WebSocket API", "Database schema & indexing", "CI/CD setup"]
-  },
-  {
-    id: "backend-architecture",
-    title: "Backend Engineering & System Architecture",
-    description: "Resilient backend services with RBAC, caching, background queue processing, and payment gateway integration.",
-    icon: "Server",
-    active: true,
-    deliverables: ["TypeScript Node.js APIs", "Redis caching & BullMQ workers", "Third-party SDK/API integrations (KYC, Payments)", "Database migration & optimization"]
-  },
-  {
-    id: "frontend-optimization",
-    title: "Frontend Architecture & UI Performance",
-    description: "Converting Figma designs into pixel-perfect, accessible, and fast-loading React interfaces.",
-    icon: "Layout",
-    active: true,
-    deliverables: ["Pixel-perfect responsive design", "State management & custom hooks", "Component library creation", "Lighthouse & Core Web Vitals optimization"]
-  }
-];
+export const PERSONAL_INFO = INITIAL_PERSONAL_INFO;
+export const SKILL_CATEGORIES = INITIAL_SKILL_CATEGORIES;
+export const EDUCATION_LIST = INITIAL_EDUCATION;
+export const EXPERIENCES = INITIAL_EXPERIENCES;
+export const PROJECTS = INITIAL_PROJECTS;

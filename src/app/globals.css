@@ -1,26 +1,125 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --accent: #D4430C;
+  --accent-hover: #B9390A;
+  --on-accent: #FFFFFF;
+
+  --sticker-pink: #F4A3EF;
+  --sticker-peach: #F8D08F;
+  --sticker-blue: #A6CDF8;
+  --sticker-lavender: #E49CF4;
+
+  --sticky-yellow: #F6E37A;
+  --sticky-blue: #8FC3F2;
+  --sticky-rose: #F29AD8;
+
+  --ink-dark: #141414;
+  --ink-sticky: #161616;
+  --ink-cream: #EFE5D3;
+
+  --light-surface: #FFFFFF;
+  --light-surface-paper: #FAFAFA;
+  --light-muted: #8E8E8E;
+  --light-muted-body: #5C5C5C;
+  --light-outline: #EAEAEA;
+
+  --dark-surface: #111111;
+  --dark-surface-black: #000000;
+  --dark-surface-card: #181818;
+  --dark-muted: #7A7A7A;
+  --dark-muted-body: #A3A3A3;
+  --dark-outline: #262626;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--light-surface);
+  color: var(--ink-dark);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--light-surface);
+  color: var(--ink-dark);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial Shadows & Tactile Paper Grain */
+.sticky-paper-grain {
+  background-image: radial-gradient(rgba(22, 22, 22, 0.055) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.shadow-card-fan {
+  box-shadow: 0 24px 48px -12px rgba(20, 20, 20, 0.16), 0 8px 20px -6px rgba(20, 20, 20, 0.08);
+}
+
+.shadow-popover {
+  box-shadow: 0 28px 60px -12px rgba(20, 20, 20, 0.22), 0 0 0 1px rgba(20, 20, 20, 0.06);
+}
+
+.shadow-sticky {
+  box-shadow: 0 28px 56px -12px rgba(0, 0, 0, 0.65), 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+}
+
+.shadow-sticker {
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.28);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFAFA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 20, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4430C;
+}
+
+/* Sleek dark scrollbar inside CodeTerminal */
+.terminal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(239, 229, 211, 0.2) #111111;
+}
+
+.terminal-scroll::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+
+.terminal-scroll::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(239, 229, 211, 0.2);
+  border-radius: 9999px;
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #D4430C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

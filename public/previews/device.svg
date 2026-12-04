@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 715 986" fill="none">
+  <defs>
+    <!-- 3D side edge & metallic shell gradients -->
+    <linearGradient id="sideEdgeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8C919C"/>
+      <stop offset="45%" stop-color="#D4D7DE"/>
+      <stop offset="100%" stop-color="#7E838E"/>
+    </linearGradient>
+
+    <linearGradient id="bodyBaseGrad" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#ECEEF2"/>
+      <stop offset="28%" stop-color="#D7DAE1"/>
+      <stop offset="62%" stop-color="#C5C9D2"/>
+      <stop offset="100%" stop-color="#B0B5C0"/>
+    </linearGradient>
+
+    <linearGradient id="bodySheenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="18%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.16"/>
+    </linearGradient>
+
+    <linearGradient id="rimStrokeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#A8AEB8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#6F7480" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Brushed aluminum horizontal texture -->
+    <filter id="brushedMetal" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.65" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+      <feComponentTransfer in="gray" result="contrast">
+        <feFuncR type="linear" slope="1.5" intercept="-0.25"/>
+        <feFuncG type="linear" slope="1.5" intercept="-0.25"/>
+        <feFuncB type="linear" slope="1.5" intercept="-0.25"/>
+        <feFuncA type="table" tableValues="0 0.09"/>
+      </feComponentTransfer>
+    </filter>
+
+    <!-- Screen gradients -->
+    <linearGradient id="screenBgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11151E"/>
+      <stop offset="55%" stop-color="#0A0D13"/>
+      <stop offset="100%" stop-color="#06080C"/>
+    </linearGradient>
+
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Matte black button gradients -->
+    <linearGradient id="btnFaceGrad" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#363941"/>
+      <stop offset="45%" stop-color="#22242A"/>
+      <stop offset="100%" stop-color="#141519"/>
+    </linearGradient>
+
+    <linearGradient id="dpadGrad" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#33363E"/>
+      <stop offset="50%" stop-color="#1F2126"/>
+      <stop offset="100%" stop-color="#121317"/>
+    </linearGradient>
+
+    <filter id="ctrlShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="-2" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+
+    <clipPath id="faceClip">
+      <rect x="54" y="24" width="638" height="938" rx="62"/>
+    </clipPath>
+
+    <clipPath id="screenClip">
+      <rect x="96" y="72" width="556" height="418" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <!-- 3D Left Side Thickness Shell -->
+  <rect x="20" y="28" width="654" height="932" rx="64" fill="url(#sideEdgeGrad)" stroke="#707580" stroke-width="2"/>
+  <!-- Left Side Recessed Port Cutout -->
+  <rect x="27" y="152" width="11" height="74" rx="5.5" fill="#2A2D34" stroke="#6E737D" stroke-width="1.5"/>
+  <rect x="30" y="160" width="5" height="58" rx="2.5" fill="#111317"/>
+
+  <!-- Main Brushed Aluminum Front Faceplate -->
+  <g clip-path="url(#faceClip)">
+    <rect x="54" y="24" width="638" height="938" rx="62" fill="url(#bodyBaseGrad)"/>
+    <rect x="54" y="24" width="638" height="938" rx="62" fill="url(#bodySheenGrad)"/>
+    <rect x="54" y="24" width="638" height="938" filter="url(#brushedMetal)"/>
+  </g>
+  <!-- Metallic Bevel Rim -->
+  <rect x="55" y="25" width="636" height="936" rx="61" stroke="url(#rimStrokeGrad)" stroke-width="2.5"/>
+
+  <!-- Outer Screen Bezel -->
+  <rect x="92" y="68" width="564" height="426" rx="23" fill="#0B0C10" stroke="#7E838F" stroke-width="2"/>
+
+  <!-- Screen Content Clipped Inside Black Display (x=96, y=72, w=556, h=418) -->
+  <g clip-path="url(#screenClip)">
+    <rect x="96" y="72" width="556" height="418" fill="url(#screenBgGrad)"/>
+
+    <!-- Subtle Code Editor Grid -->
+    <g stroke="#1B2230" stroke-width="1" opacity="0.45">
+      <line x1="96" y1="126" x2="652" y2="126"/>
+      <line x1="146" y1="126" x2="146" y2="378"/>
+      <line x1="96" y1="378" x2="652" y2="378"/>
+    </g>
+
+    <!-- IDE Header Bar -->
+    <rect x="96" y="72" width="556" height="54" fill="#131822"/>
+    <circle cx="122" cy="99" r="6" fill="#FF5F56"/>
+    <circle cx="142" cy="99" r="6" fill="#FFBD2E"/>
+    <circle cx="162" cy="99" r="6" fill="#27C93F"/>
+    <rect x="184" y="84" width="142" height="30" rx="8" fill="#1C2331" stroke="#2B3548" stroke-width="1"/>
+    <text x="200" y="104" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">mihir-patel.ts</text>
+
+    <!-- Live Status Pill -->
+    <rect x="498" y="85" width="134" height="28" rx="14" fill="#132A1C" stroke="#235434" stroke-width="1"/>
+    <circle cx="515" cy="99" r="4" fill="#3FB950"/>
+    <text x="526" y="103.5" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">OPENXCELL</text>
+
+    <!-- Line Numbers -->
+    <g fill="#4B5565" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5">
+      <text x="114" y="156">01</text>
+      <text x="114" y="185">02</text>
+      <text x="114" y="214">03</text>
+      <text x="114" y="243">04</text>
+      <text x="114" y="272">05</text>
+      <text x="114" y="301">06</text>
+      <text x="114" y="330">07</text>
+      <text x="114" y="359">08</text>
+    </g>
+
+    <!-- Syntax-Highlighted TypeScript Profile -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5">
+      <text x="162" y="156">
+        <tspan fill="#FF7B72">const</tspan>
+        <tspan fill="#79C0FF"> mihir</tspan>
+        <tspan fill="#E6EDF3"> = {</tspan>
+      </text>
+      <text x="162" y="185">
+        <tspan fill="#D2A8FF">  role:</tspan>
+        <tspan fill="#A5D6FF"> &quot;Full Stack Developer&quot;</tspan>
+        <tspan fill="#8B949E">,</tspan>
+      </text>
+      <text x="162" y="214">
+        <tspan fill="#D2A8FF">  stack:</tspan>
+        <tspan fill="#E6EDF3"> [</tspan>
+        <tspan fill="#A5D6FF">&quot;React&quot;</tspan><tspan fill="#8B949E">, </tspan>
+        <tspan fill="#A5D6FF">&quot;TS&quot;</tspan><tspan fill="#8B949E">, </tspan>
+        <tspan fill="#A5D6FF">&quot;Node&quot;</tspan><tspan fill="#8B949E">, </tspan>
+        <tspan fill="#A5D6FF">&quot;PG&quot;</tspan>
+        <tspan fill="#E6EDF3">],</tspan>
+      </text>
+      <text x="162" y="243">
+        <tspan fill="#D2A8FF">  realtime:</tspan>
+        <tspan fill="#A5D6FF"> &quot;Redis + BullMQ + WS&quot;</tspan>
+        <tspan fill="#8B949E">,</tspan>
+      </text>
+      <text x="162" y="272">
+        <tspan fill="#D2A8FF">  rbac:</tspan>
+        <tspan fill="#A5D6FF"> &quot;7-role auth matrix&quot;</tspan>
+        <tspan fill="#8B949E">,</tspan>
+      </text>
+      <text x="162" y="301">
+        <tspan fill="#D2A8FF">  shipped:</tspan>
+        <tspan fill="#E6EDF3"> [</tspan>
+        <tspan fill="#F8D08F">&quot;CarpoolApp&quot;</tspan><tspan fill="#8B949E">, </tspan>
+        <tspan fill="#F8D08F">&quot;Motibhai&quot;</tspan>
+        <tspan fill="#E6EDF3">],</tspan>
+      </text>
+      <text x="162" y="330">
+        <tspan fill="#D2A8FF">  dsa:</tspan>
+        <tspan fill="#7EE787"> &quot;600+ solved · CodeChef 2★&quot;</tspan>
+        <tspan fill="#8B949E">,</tspan>
+      </text>
+      <text x="162" y="359">
+        <tspan fill="#E6EDF3">} </tspan>
+        <tspan fill="#FF7B72">as const</tspan>
+        <tspan fill="#E6EDF3">;</tspan>
+      </text>
+    </g>
+
+    <!-- Bottom Terminal / Build Bar -->
+    <rect x="96" y="378" width="556" height="112" fill="#0D1119"/>
+    <rect x="114" y="394" width="126" height="32" rx="8" fill="#D4430C"/>
+    <text x="129" y="415" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">2+ YRS EXP</text>
+
+    <rect x="252" y="394" width="382" height="32" rx="8" fill="#151C28" stroke="#263145" stroke-width="1"/>
+    <text x="268" y="415" fill="#9DE57C" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">&gt; next build &amp;&amp; ship --prod</text>
+
+    <text x="114" y="456" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
+      <tspan fill="#3FB950">✓</tspan>
+      <tspan> 50+ APIs · TypeScript · PostgreSQL · 60fps UI</tspan>
+    </text>
+
+    <!-- Diagonal Handheld Glass Reflection -->
+    <path d="M96 72 H435 L205 490 H96 Z" fill="url(#glassSheen)" opacity="0.22"/>
+  </g>
+  <!-- Crisp Inner Screen Border -->
+  <rect x="96" y="72" width="556" height="418" rx="20" stroke="#232730" stroke-width="2"/>
+
+  <!-- D-Pad (Left) -->
+  <g filter="url(#ctrlShadow)">
+    <path d="M174 584 H222 C228 584 232 588 232 594 V630 H268 C274 630 278 634 278 640 V688 C278 694 274 698 268 698 H232 V734 C232 740 228 744 222 744 H174 C168 744 164 740 164 734 V698 H128 C122 698 118 694 118 688 V640 C118 634 122 630 128 630 H164 V594 C164 588 168 584 174 584 Z" fill="url(#dpadGrad)" stroke="#3D414A" stroke-width="1.5"/>
+    <circle cx="198" cy="664" r="14" fill="#17191D" opacity="0.65"/>
+  </g>
+
+  <!-- B & A Action Buttons (Staggered Right) -->
+  <g filter="url(#ctrlShadow)">
+    <circle cx="468" cy="686" r="42" fill="#9A9FA9" opacity="0.45"/>
+    <circle cx="468" cy="684" r="39" fill="url(#btnFaceGrad)" stroke="#3F434D" stroke-width="1.5"/>
+  </g>
+  <g filter="url(#ctrlShadow)">
+    <circle cx="578" cy="630" r="42" fill="#9A9FA9" opacity="0.45"/>
+    <circle cx="578" cy="628" r="39" fill="url(#btnFaceGrad)" stroke="#3F434D" stroke-width="1.5"/>
+  </g>
+
+  <!-- Select & Start Pill Buttons (Bottom Center) -->
+  <g filter="url(#ctrlShadow)">
+    <rect x="272" y="818" width="66" height="22" rx="11" fill="url(#btnFaceGrad)" stroke="#3D414A" stroke-width="1.5"/>
+    <rect x="376" y="818" width="66" height="22" rx="11" fill="url(#btnFaceGrad)" stroke="#3D414A" stroke-width="1.5"/>
+  </g>
+</svg>
