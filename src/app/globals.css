@@ -39,7 +39,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--light-surface);
   color: var(--ink-dark);
 }

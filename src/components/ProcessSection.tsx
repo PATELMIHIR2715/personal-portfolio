@@ -299,7 +299,7 @@ export default function ProcessSection() {
         <div className="my-16 border-t border-[#262626]" />
 
         {/* About, Experience & Education Editorial Block */}
-        <div id="about" className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-4">
+        <div id="about" className="scroll-mt-24 sm:scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-12 pt-4">
           {/* Left Narrative + Stats */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}

@@ -16,6 +16,35 @@ const NAV_LINKS = [
 
 const SECTION_ORDER = ["notes", "about", "process", "work"] as const;
 
+function getSectionTargetY(sectionId: string): number | null {
+  const el = document.getElementById(sectionId);
+  if (!el) return null;
+  const scrollMt = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  const maxScroll = Math.max(
+    0,
+    document.documentElement.scrollHeight - window.innerHeight
+  );
+  return Math.min(
+    maxScroll,
+    Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - scrollMt))
+  );
+}
+
+function scrollToSection(sectionId: string, immediate: boolean): boolean {
+  const targetY = getSectionTargetY(sectionId);
+  if (targetY === null) return false;
+  const lenis = typeof window !== "undefined" ? window.__lenis : undefined;
+  if (lenis) {
+    lenis.scrollTo(targetY, immediate ? { immediate: true } : { duration: 0.9 });
+  } else {
+    window.scrollTo({
+      top: targetY,
+      behavior: immediate ? "instant" : "smooth",
+    });
+  }
+  return true;
+}
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
@@ -52,12 +81,37 @@ export default function Navbar() {
     updateActiveSection();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
+
+    // Re-align cross-page hash jumps (e.g., /blog -> /#about) once sticky/hero layout settles
+    let hashTimer: number | undefined;
+    const rawHash = window.location.hash.replace(/^#/, "");
+    if (rawHash) {
+      hashTimer = window.setTimeout(() => {
+        if (scrollToSection(rawHash, true)) {
+          updateActiveSection();
+        }
+      }, 90);
+    }
+
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (hashTimer) window.clearTimeout(hashTimer);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
   }, [pathname]);
+
+  const handleHashClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    sectionId: string | null
+  ) => {
+    if (pathname !== "/" || !sectionId) return;
+    if (!scrollToSection(sectionId, Boolean(prefersReduced))) return;
+    e.preventDefault();
+    window.history.pushState(null, "", href);
+    setScrollHref(href);
+  };
 
   const activeHref = (() => {
     if (pathname === "/blog" || pathname.startsWith("/blog/")) return "/blog";
@@ -111,11 +165,7 @@ export default function Navbar() {
                   onMouseEnter={() => setHoveredHref(item.href)}
                   onFocus={() => setHoveredHref(item.href)}
                   onBlur={() => setHoveredHref(null)}
-                  onClick={() => {
-                    if (pathname === "/" && item.sectionId) {
-                      setScrollHref(item.href);
-                    }
-                  }}
+                  onClick={(e) => handleHashClick(e, item.href, item.sectionId)}
                   aria-current={activeHref === item.href ? "page" : undefined}
                   data-label={item.label}
                   className={`relative inline-flex flex-col items-center py-1 font-sans text-[14px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] rounded-xs after:content-[attr(data-label)] after:h-0 after:font-semibold after:invisible after:overflow-hidden after:select-none after:pointer-events-none ${
@@ -152,6 +202,7 @@ export default function Navbar() {
           >
             <Link
               href="/#contact"
+              onClick={(e) => handleHashClick(e, "/#contact", "contact")}
               className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#141414] text-white font-sans text-[13.5px] font-medium transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Say hello</span>
@@ -191,7 +242,10 @@ export default function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => {
+                    setMobileOpen(false);
+                    handleHashClick(e, item.href, item.sectionId);
+                  }}
                   className={`py-2 font-sans text-[16px] border-b border-[#F2F2F2] last:border-none ${
                     activeHref === item.href
                       ? "font-semibold text-[#D4430C]"
