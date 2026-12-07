@@ -17,8 +17,9 @@ import {
   DEFAULT_SKILL_CATEGORIES,
 } from "@/lib/cms/defaults";
 import type { ProfileRecord, SkillCategoryRecord } from "@/lib/cms/types";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { LinkPreview } from "@/components/ui/link-preview";
+import ArrowFillButton from "@/components/ui/arrow-fill-button";
 
 type SkillProof = {
   label: string;
@@ -26,52 +27,30 @@ type SkillProof = {
   external?: boolean;
 };
 
-type CategoryTheme = {
-  glowRgb: string;
-  borderHover: string;
-  dotHex: string;
-};
+type TierKey = "Advanced" | "Proficient" | "Familiar";
 
-const CATEGORY_THEMES: Record<string, CategoryTheme> = {
-  "Frontend Development": {
-    glowRgb: "244, 163, 239",
-    borderHover: "hover:border-[#F4A3EF]/35",
-    dotHex: "#F4A3EF",
-  },
-  "Backend & Databases": {
-    glowRgb: "248, 208, 143",
-    borderHover: "hover:border-[#F8D08F]/35",
-    dotHex: "#F8D08F",
-  },
-  "Architecture & Tools": {
-    glowRgb: "166, 205, 248",
-    borderHover: "hover:border-[#A6CDF8]/35",
-    dotHex: "#A6CDF8",
-  },
-  "Languages & Problem Solving": {
-    glowRgb: "157, 229, 124",
-    borderHover: "hover:border-[#9DE57C]/35",
-    dotHex: "#9DE57C",
-  },
-};
+const TIER_ORDER: TierKey[] = ["Advanced", "Proficient", "Familiar"];
 
-const LEVEL_META = {
+const LEVEL_META: Record<
+  TierKey,
+  { tick: string; text: string; label: string }
+> = {
   Advanced: {
-    dot: "bg-[#D4430C]",
+    tick: "bg-[#D4430C]",
     text: "text-[#F8A07A]",
     label: "Advanced",
   },
   Proficient: {
-    dot: "bg-[#F8D08F]",
+    tick: "bg-[#F8D08F]",
     text: "text-[#F8D08F]",
     label: "Proficient",
   },
   Familiar: {
-    dot: "bg-[#8E8E8E]",
+    tick: "bg-[#6E6E6E]",
     text: "text-[#A3A3A3]",
     label: "Familiar",
   },
-} as const;
+};
 
 const SKILL_PROOF: Record<string, SkillProof> = {
   "React.js": { label: "OpenXcell (Speed) · Motibhai", href: "/projects/motibhai-amin" },
@@ -294,162 +273,174 @@ function EducationCard({ edu }: { edu: Education }) {
   );
 }
 
-/** Interactive stack category card revealing proficiency level and shipped project proof. */
-function TechStackCard({
-  group,
-  idx,
+/** 2x2 Swiss architectural ledger mapping skills to shipped production proofs. */
+function TechnicalStackMatrix({
+  skillCategories,
 }: {
-  group: SkillCategoryRecord;
-  idx: number;
+  skillCategories: SkillCategoryRecord[];
 }) {
-  const [cardHovered, setCardHovered] = React.useState(false);
-  const [hoveredSkill, setHoveredSkill] = React.useState<string | null>(null);
-  const [pinnedSkill, setPinnedSkill] = React.useState<string | null>(null);
+  const { totalModules, hasFamiliar } = React.useMemo(() => {
+    let total = 0;
+    let familiar = false;
+    for (const group of skillCategories) {
+      total += group.skills.length;
+      if (group.skills.some((s) => s.level === "Familiar")) {
+        familiar = true;
+      }
+    }
+    return { totalModules: total, hasFamiliar: familiar };
+  }, [skillCategories]);
 
-  const theme = group.theme || CATEGORY_THEMES[group.category] || {
-    glowRgb: "248, 208, 143",
-    borderHover: "hover:border-[#F8D08F]/35",
-    dotHex: "#F8D08F",
-  };
-
-  const { mouseX, mouseY, rotateX, rotateY, onMouseMove, onMouseLeave } =
-    useCardPointer(2);
-  const spotlight = useMotionTemplate`radial-gradient(240px circle at ${mouseX}px ${mouseY}px, rgba(${theme.glowRgb}, 0.11), transparent 72%)`;
-
-  const activeName = hoveredSkill ?? pinnedSkill;
-  const activeSkill = group.skills.find((s) => s.name === activeName) ?? null;
-  const activeLevel = activeSkill?.level ? LEVEL_META[activeSkill.level] : null;
-  const activeProof: SkillProof | null = activeSkill
-    ? activeSkill.proofLabel && activeSkill.proofHref
-      ? {
-          label: activeSkill.proofLabel,
-          href: activeSkill.proofHref,
-          external: activeSkill.proofExternal,
-        }
-      : SKILL_PROOF[activeSkill.name] ?? null
-    : null;
+  const legendTiers: TierKey[] = hasFamiliar
+    ? ["Advanced", "Proficient", "Familiar"]
+    : ["Advanced", "Proficient"];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.45, delay: idx * 0.06 }}
-      style={{ rotateX, rotateY, transformPerspective: 800 }}
-      onMouseMove={onMouseMove}
-      onMouseEnter={() => setCardHovered(true)}
-      onMouseLeave={() => {
-        setCardHovered(false);
-        setHoveredSkill(null);
-        onMouseLeave();
-      }}
-      className={`group relative h-full rounded-2xl bg-[#161616] border border-[#242424] ${theme.borderHover} p-4 flex flex-col justify-between gap-4 transition-colors duration-300 overflow-hidden`}
-    >
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
-        style={{ background: spotlight, opacity: cardHovered ? 1 : 0 }}
-      />
-
-      <div className="relative z-10 space-y-3">
-        {/* Top Row: Category Name + Fixed-Slot Count / Proficiency Badge */}
-        <div className="flex items-center justify-between gap-2 min-h-[16px]">
-          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#EFE5D3]/85 truncate">
-            {group.category}
-          </span>
-          {activeLevel ? (
-            <span
-              className={`inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.05em] shrink-0 ${activeLevel.text}`}
-            >
-              <span className={`w-1.5 h-1.5 rounded-full ${activeLevel.dot}`} />
-              <span>{activeLevel.label}</span>
-            </span>
-          ) : (
-            <span className="font-mono text-[10.5px] text-[#5C5C5C] tabular-nums shrink-0">
-              {String(group.skills.length).padStart(2, "0")}
-            </span>
-          )}
+    <div className="mt-12 pt-10 border-t border-[#202020]">
+      {/* Section Header Bar: Eyebrow + Subtitle + Hairline Tier Legend */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#262626]">
+        <div>
+          <div className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#EFE5D3]">
+            TECHNICAL STACK &amp; SYSTEMS TOOLING
+          </div>
+          <p className="font-sans text-[13.5px] text-[#7A7A7A] mt-1 tracking-[-0.01em]">
+            {totalModules} production modules mapped to shipped systems
+          </p>
         </div>
 
-        {/* Interactive Skill Pills */}
-        <div className="flex flex-wrap gap-1.5">
-          {group.skills.map((skill) => {
-            const isActive = activeName === skill.name;
-            const isPinned = pinnedSkill === skill.name;
-            const levelMeta = skill.level ? LEVEL_META[skill.level] : null;
-            const muted = Boolean(activeName) && !isActive;
-
+        <div
+          aria-label="Proficiency tiers"
+          className="flex flex-wrap items-center gap-5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#A3A3A3]"
+        >
+          {legendTiers.map((tier) => {
+            const meta = LEVEL_META[tier];
             return (
-              <button
-                key={skill.name}
-                type="button"
-                aria-pressed={isPinned}
-                onMouseEnter={() => setHoveredSkill(skill.name)}
-                onFocus={() => setHoveredSkill(skill.name)}
-                onBlur={() => setHoveredSkill(null)}
-                onClick={() =>
-                  setPinnedSkill((prev) =>
-                    prev === skill.name ? null : skill.name
-                  )
-                }
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-mono text-[11px] transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EFE5D3] ${
-                  isActive
-                    ? "-translate-y-0.5 bg-[#222222] border-[#EFE5D3]/45 text-white shadow-sm"
-                    : muted
-                      ? "bg-[#1B1B1B] border-[#262626] text-[#7A7A7A] opacity-55"
-                      : "bg-[#1E1E1E] border-[#2B2B2B] text-[#B5B5B5] hover:border-[#EFE5D3]/35 hover:text-[#EFE5D3]"
-                }`}
-              >
-                {levelMeta && (
-                  <span
-                    aria-hidden="true"
-                    className={`w-1.5 h-1.5 rounded-full shrink-0 transition-opacity ${levelMeta.dot} ${
-                      isActive ? "opacity-100" : "opacity-65"
-                    }`}
-                  />
-                )}
-                <span>{skill.name}</span>
-              </button>
+              <span key={tier} className="inline-flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className={`inline-block w-[2px] h-[11px] shrink-0 ${meta.tick}`}
+                />
+                <span>{meta.label}</span>
+              </span>
             );
           })}
         </div>
       </div>
 
-      {/* Bottom Fixed-Height Shipped Proof Slot */}
-      <div className="relative z-10 pt-2.5 border-t border-[#222222] min-h-[30px] flex items-center justify-between gap-2">
-        {activeProof ? (
-          activeProof.external ? (
-            <a
-              href={activeProof.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-between w-full gap-1.5 font-mono text-[10.5px] text-[#EFE5D3] hover:text-[#D4430C] transition-colors truncate"
-            >
-              <span className="truncate">
-                <span className="text-[#7A7A7A]">Proof:</span>{" "}
-                {activeProof.label}
+      {/* 2x2 Shared-Hairline Architectural Grid */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.45 }}
+        className="mt-6 grid grid-cols-1 lg:grid-cols-2 border-t border-l border-[#262626] bg-[#111111]/60"
+      >
+        {skillCategories.map((group, idx) => (
+          <div
+            key={group.id || group.category}
+            className="border-r border-b border-[#262626] p-6 sm:p-8 flex flex-col gap-3"
+          >
+            {/* Quadrant Header */}
+            <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#262626] font-mono text-[11px] uppercase tracking-[0.08em] tabular-nums">
+              <span className="text-[#EFE5D3] font-medium truncate">
+                {String(idx + 1).padStart(2, "0")} / {group.category}
               </span>
-              <ArrowUpRight className="w-3 h-3 text-[#D4430C] shrink-0" />
-            </a>
-          ) : (
-            <Link
-              href={activeProof.href}
-              className="inline-flex items-center justify-between w-full gap-1.5 font-mono text-[10.5px] text-[#EFE5D3] hover:text-[#D4430C] transition-colors truncate"
-            >
-              <span className="truncate">
-                <span className="text-[#7A7A7A]">Shipped:</span>{" "}
-                {activeProof.label}
+              <span className="text-[#7A7A7A] shrink-0">
+                {String(group.skills.length).padStart(2, "0")}{" "}
+                {group.skills.length === 1 ? "MODULE" : "MODULES"}
               </span>
-              <ArrowUpRight className="w-3 h-3 text-[#D4430C] shrink-0" />
-            </Link>
-          )
-        ) : (
-          <span className="font-mono text-[10.5px] text-[#5C5C5C] truncate">
-            Hover or click pill for proof &amp; level
-          </span>
-        )}
-      </div>
-    </motion.div>
+            </div>
+
+            {/* Crisp Hairline Spec Rows */}
+            <div className="flex flex-col">
+              {group.skills.map((skill) => {
+                const levelMeta = skill.level
+                  ? LEVEL_META[skill.level as TierKey]
+                  : null;
+                const proof: SkillProof | null =
+                  skill.proofLabel && skill.proofHref
+                    ? {
+                        label: skill.proofLabel,
+                        href: skill.proofHref,
+                        external: skill.proofExternal,
+                      }
+                    : SKILL_PROOF[skill.name] ?? null;
+
+                const rowClasses =
+                  "group/row relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 min-h-[44px] py-2.5 pl-3.5 pr-2 border-b border-[#1F1F1F] last:border-b-0 hover:bg-[#171717] transition-colors duration-150 focus-visible:outline-none focus-visible:bg-[#171717] focus-visible:ring-1 focus-visible:ring-[#EFE5D3]/60";
+
+                const inner = (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 top-2.5 bottom-2.5 w-[2px] transition-all duration-150 group-hover/row:top-1 group-hover/row:bottom-1 group-hover/row:bg-[#D4430C] ${
+                        levelMeta ? levelMeta.tick : "bg-[#3A3A3A]"
+                      }`}
+                    />
+                    <span className="font-sans text-[15px] font-medium tracking-[-0.02em] text-[#EFE5D3] group-hover/row:text-white leading-snug">
+                      {skill.name}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-[#8F8F8F] group-hover/row:text-[#EFE5D3] transition-colors sm:text-right shrink-0">
+                      {proof ? (
+                        <>
+                          <span>{proof.label}</span>
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="w-3 h-3 shrink-0 text-[#5C5C5C] group-hover/row:text-[#D4430C] group-hover/row:translate-x-[1px] group-hover/row:-translate-y-[1px] transition-all duration-150"
+                          />
+                        </>
+                      ) : (
+                        <span className="text-[#5C5C5C]">
+                          {levelMeta?.label ?? "Production"}
+                        </span>
+                      )}
+                    </span>
+                  </>
+                );
+
+                if (proof?.external) {
+                  return (
+                    <a
+                      key={skill.name}
+                      href={proof.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`${skill.name} (${levelMeta?.label ?? "Core"}) — ${proof.label}`}
+                      className={rowClasses}
+                    >
+                      {inner}
+                    </a>
+                  );
+                }
+
+                if (proof) {
+                  return (
+                    <Link
+                      key={skill.name}
+                      href={proof.href}
+                      title={`${skill.name} (${levelMeta?.label ?? "Core"}) — ${proof.label}`}
+                      className={rowClasses}
+                    >
+                      {inner}
+                    </Link>
+                  );
+                }
+
+                return (
+                  <div
+                    key={skill.name}
+                    title={`${skill.name} (${levelMeta?.label ?? "Core"})`}
+                    className={rowClasses}
+                  >
+                    {inner}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </motion.div>
+    </div>
   );
 }
 
@@ -545,29 +536,8 @@ export default function ProcessSection({
           ))}
         </div>
 
-        {/* Scannable Technical Stack Matrix (Interactive Proficiency + Proof) */}
-        <div className="mt-10 pt-8 border-t border-[#202020]">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#7A7A7A]">
-              TECHNICAL STACK &amp; SYSTEMS TOOLING
-            </div>
-            <div className="flex items-center gap-3 font-mono text-[10.5px] text-[#7A7A7A]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4430C]" />
-                Advanced
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F8D08F]" />
-                Proficient
-              </span>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-            {skillCategories.map((group, idx) => (
-              <TechStackCard key={group.id || group.category} group={group} idx={idx} />
-            ))}
-          </div>
-        </div>
+        {/* Scannable 2x2 Architectural Technical Stack Ledger */}
+        <TechnicalStackMatrix skillCategories={skillCategories} />
 
         {/* Divider */}
         <div className="my-16 border-t border-[#262626]" />
@@ -646,15 +616,19 @@ export default function ProcessSection({
             </div>
 
             <div className="pt-2">
-              <a
+              <ArrowFillButton
+                btnText="View Resume"
                 href={profile.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#EFE5D3] text-[#141414] font-sans text-[13.5px] font-medium hover:bg-white transition-colors"
-              >
-                <FileText className="w-4 h-4 text-[#D4430C]" aria-hidden="true" />
-                <span>View Resume (PDF)</span>
-              </a>
+                external
+                icon="arrow-up-right"
+                size="lg"
+                bgColor="#EFE5D3"
+                textColor="#141414"
+                fillBgColor="#D4430C"
+                fillTextColor="#FFFFFF"
+                borderColor="#EFE5D3"
+                className="hover:border-[#D4430C] focus-visible:ring-offset-[#111111]"
+              />
             </div>
           </motion.div>
 
