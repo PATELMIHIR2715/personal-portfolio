@@ -6,10 +6,15 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
-import { INITIAL_PROJECTS, PROJECT_PREVIEWS } from "@/data/portfolioData";
+import { DEFAULT_PROJECTS } from "@/lib/cms/defaults";
+import type { ProjectRecord } from "@/lib/cms/types";
 import { LinkPreview } from "@/components/ui/link-preview";
 
-export default function SelectedWork() {
+export default function SelectedWork({
+  projects = DEFAULT_PROJECTS,
+}: {
+  projects?: ProjectRecord[];
+}) {
   return (
     <section
       id="work"
@@ -23,7 +28,7 @@ export default function SelectedWork() {
               Selected Work
             </h2>
             <span className="font-mono text-[13px] text-[#5C5C5C] tabular-nums">
-              (0{INITIAL_PROJECTS.length})
+              ({String(projects.length).padStart(2, "0")})
             </span>
           </div>
           <span className="hidden lg:inline font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5C5C]">
@@ -33,8 +38,8 @@ export default function SelectedWork() {
 
         {/* Editorial Project Rows */}
         <div className="border-t border-[#EAEAEA]">
-          {INITIAL_PROJECTS.map((project, idx) => {
-            const preview = PROJECT_PREVIEWS[project.id] || {
+          {projects.map((project, idx) => {
+            const preview = project.preview || {
               imageSrc: "/previews/systems.png",
               hoverSrc: "/previews/hover-systems.png",
               caption: project.title,

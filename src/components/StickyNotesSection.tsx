@@ -4,44 +4,14 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { DEFAULT_ENGINEERING_NOTES } from "@/lib/cms/defaults";
+import type { EngineeringNoteRecord } from "@/lib/cms/types";
 
-const STICKY_NOTES = [
-  {
-    bg: "bg-[#F6E37A]",
-    rotate: -3,
-    offsetY: "",
-    tag: "Concurrency Note",
-    summary:
-      "Prevented ride double-booking under race conditions via atomic SQL decrements inside Prisma transactions, backed by 10-min TTL Redis boarding OTPs.",
-    title: "CarpoolApp Architecture",
-    meta: "Postgres · Prisma · Redis · BullMQ",
-    href: "/projects/carpool-app",
-  },
-  {
-    bg: "bg-[#8FC3F2]",
-    rotate: 2,
-    offsetY: "md:translate-y-4",
-    tag: "Governance & RBAC",
-    summary:
-      "Replaced district-level spreadsheets for Gujarat State Library with 7 isolated capability roles, clamped 9-category scoring, and instant PDF/Excel exports.",
-    title: "Motibhai Amin Portal",
-    meta: "Live · https://dol-gialib.com",
-    href: "/projects/motibhai-amin",
-  },
-  {
-    bg: "bg-[#F29AD8]",
-    rotate: -2,
-    offsetY: "",
-    tag: "Fintech Scale",
-    summary:
-      "Led Persona-to-Sumsub KYB migration across 500+ businesses and built schema-driven React form renderers cutting UI development time by 40%.",
-    title: "OpenXcell (Speed) Systems",
-    meta: "React · TypeScript · Sumsub KYB",
-    href: "/#about",
-  },
-];
-
-export default function StickyNotesSection() {
+export default function StickyNotesSection({
+  notes = DEFAULT_ENGINEERING_NOTES,
+}: {
+  notes?: EngineeringNoteRecord[];
+}) {
   return (
     <section
       id="notes"
@@ -82,11 +52,11 @@ export default function StickyNotesSection() {
 
         {/* 3 Tactile Architecture Field Notes in Relaxed Tilted Cluster */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-[1060px] mx-auto items-center">
-          {STICKY_NOTES.map((note, idx) => (
+          {notes.map((note, idx) => (
             <motion.article
-              key={note.title}
-              initial={{ opacity: 0, y: 60, rotate: note.rotate * 2 }}
-              whileInView={{ opacity: 1, y: 0, rotate: note.rotate }}
+              key={note.id || note.title}
+              initial={{ opacity: 0, y: 60, rotate: note.rotateDeg * 2 }}
+              whileInView={{ opacity: 1, y: 0, rotate: note.rotateDeg }}
               whileHover={{
                 rotate: 0,
                 y: -8,
@@ -99,7 +69,7 @@ export default function StickyNotesSection() {
                 delay: idx * 0.12,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`min-h-[290px] flex flex-col justify-between p-8 rounded-sm ${note.bg} sticky-paper-grain text-[#161616] shadow-sticky ${note.offsetY}`}
+              className={`min-h-[290px] flex flex-col justify-between p-8 rounded-sm ${note.bgClass} sticky-paper-grain text-[#161616] shadow-sticky ${note.offsetYClass}`}
             >
               <div className="space-y-4">
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#161616]/10 border border-[#161616]/15 font-mono text-[10.5px] uppercase tracking-[0.06em] font-semibold text-[#161616]">

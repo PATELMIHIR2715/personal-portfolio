@@ -19,11 +19,12 @@ export default function robots(): MetadataRoute.Robots {
       ...aiAndSearchAgents.map((userAgent) => ({
         userAgent,
         allow: "/",
+        disallow: ["/admin", "/api/admin"],
       })),
       {
         userAgent: "*",
         allow: "/",
-        disallow: "/offline.html",
+        disallow: ["/offline.html", "/admin", "/api/admin"],
       },
     ],
     sitemap: "https://patelmihir.vercel.app/sitemap.xml",

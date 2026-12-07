@@ -12,17 +12,19 @@ import {
   Lock,
 } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
-import { INITIAL_PROJECTS, PROJECT_PREVIEWS } from "@/data/portfolioData";
-import { PROJECT_CASE_STUDIES } from "@/data/projectCaseStudies";
-import { BLOG_POSTS } from "@/data/blogData";
+import { getBlogPosts, getProjectBySlug, getProjects } from "@/lib/cms/repository";
 import { CodeTerminal } from "@/components/ui/code-terminal";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+export const dynamicParams = true;
+export const revalidate = 300;
+
 const SITE_URL = "https://patelmihir.vercel.app";
 
 export async function generateStaticParams() {
-  return INITIAL_PROJECTS.map((p) => ({
+  const projects = await getProjects();
+  return projects.map((p) => ({
     slug: p.id,
   }));
 }
@@ -33,7 +35,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = INITIAL_PROJECTS.find((p) => p.id === slug);
+  const project = await getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
 
   const canonical = `${SITE_URL}/projects/${project.id}`;
@@ -75,23 +77,21 @@ export default async function ProjectCaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const currentIdx = INITIAL_PROJECTS.findIndex((p) => p.id === slug);
-  const project = INITIAL_PROJECTS[currentIdx];
+  const [projects, allBlogs] = await Promise.all([getProjects(), getBlogPosts()]);
+  const currentIdx = projects.findIndex((p) => p.id === slug);
+  const project = currentIdx >= 0 ? projects[currentIdx] : undefined;
 
   if (!project) {
     notFound();
   }
 
-  const nextProject =
-    INITIAL_PROJECTS[(currentIdx + 1) % INITIAL_PROJECTS.length];
+  const nextProject = projects[(currentIdx + 1) % projects.length];
   const prevProject =
-    INITIAL_PROJECTS[
-      (currentIdx - 1 + INITIAL_PROJECTS.length) % INITIAL_PROJECTS.length
-    ];
-  const previewSrc = PROJECT_PREVIEWS[project.id]?.imageSrc || "/previews/systems.png";
-  const extra = PROJECT_CASE_STUDIES[project.id];
+    projects[(currentIdx - 1 + projects.length) % projects.length];
+  const previewSrc = project.preview?.imageSrc || "/previews/systems.png";
+  const extra = project.caseStudy;
   const relatedPosts = (extra?.relatedPostSlugs ?? [])
-    .map((postSlug) => BLOG_POSTS.find((p) => p.slug === postSlug))
+    .map((postSlug) => allBlogs.find((p) => p.slug === postSlug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   const canonical = `${SITE_URL}/projects/${project.id}`;
@@ -157,7 +157,7 @@ export default async function ProjectCaseStudyPage({
                   </span>
                   <span className="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#5C5C5C]">
                     Case Study · {String(currentIdx + 1).padStart(2, "0")} /{" "}
-                    {String(INITIAL_PROJECTS.length).padStart(2, "0")}
+                    {String(projects.length).padStart(2, "0")}
                   </span>
                 </div>
 

@@ -7,12 +7,24 @@ import { INITIAL_PERSONAL_INFO } from "@/data/portfolioData";
 import { StickerTrail } from "@/components/ui/sticker-trail";
 import { FlowButton } from "@/components/ui/flow-button";
 
-export default function Footer() {
+export default function Footer({
+  email = INITIAL_PERSONAL_INFO.email,
+  github = INITIAL_PERSONAL_INFO.github,
+  linkedin = INITIAL_PERSONAL_INFO.linkedin,
+  codechef = INITIAL_PERSONAL_INFO.codechef,
+  leetcode = INITIAL_PERSONAL_INFO.leetcode,
+}: {
+  email?: string;
+  github?: string;
+  linkedin?: string;
+  codechef?: string;
+  leetcode?: string;
+} = {}) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(INITIAL_PERSONAL_INFO.email).catch(() => {});
+      navigator.clipboard.writeText(email).catch(() => {});
     }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -54,7 +66,7 @@ export default function Footer() {
             <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
               <FlowButton
                 text="Get in Touch"
-                href={`mailto:${INITIAL_PERSONAL_INFO.email}`}
+                href={`mailto:${email}`}
                 variant="dark-accent"
                 className="py-4 px-10 text-[15px] bg-[#111111]"
               />
@@ -70,7 +82,7 @@ export default function Footer() {
                   <Copy className="w-4 h-4 text-[#A3A3A3]" />
                 )}
                 <span>
-                  {copied ? "Copied to clipboard" : INITIAL_PERSONAL_INFO.email}
+                  {copied ? "Copied to clipboard" : email}
                 </span>
               </button>
             </div>
@@ -83,7 +95,7 @@ export default function Footer() {
             </p>
             <div className="flex flex-wrap items-center gap-6">
               <a
-                href={INITIAL_PERSONAL_INFO.github}
+                href={github}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center py-2 -my-2 font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
@@ -91,7 +103,7 @@ export default function Footer() {
                 GitHub
               </a>
               <a
-                href={INITIAL_PERSONAL_INFO.linkedin}
+                href={linkedin}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center py-2 -my-2 font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
@@ -99,7 +111,7 @@ export default function Footer() {
                 LinkedIn
               </a>
               <a
-                href={INITIAL_PERSONAL_INFO.codechef}
+                href={codechef}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center py-2 -my-2 font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
@@ -107,7 +119,7 @@ export default function Footer() {
                 CodeChef
               </a>
               <a
-                href={INITIAL_PERSONAL_INFO.leetcode}
+                href={leetcode}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center py-2 -my-2 font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"

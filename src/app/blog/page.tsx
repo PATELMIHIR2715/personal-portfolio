@@ -5,7 +5,9 @@ import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BlogListClient from "@/components/BlogListClient";
-import { BLOG_POSTS } from "@/data/blogData";
+import { getBlogPosts } from "@/lib/cms/repository";
+
+export const revalidate = 300;
 
 const SITE_URL = "https://patelmihir.vercel.app";
 
@@ -44,7 +46,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogIndexPage() {
+export default async function BlogIndexPage() {
+  const posts = await getBlogPosts();
+
   const blogJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -56,7 +60,7 @@ export default function BlogIndexPage() {
         description:
           "Production architecture notes and engineering tutorials by Mihir Patel (patelmihir2715).",
         publisher: { "@id": `${SITE_URL}/#person` },
-        blogPost: BLOG_POSTS.map((post) => ({
+        blogPost: posts.map((post) => ({
           "@type": "BlogPosting",
           headline: post.title,
           description: post.excerpt,
@@ -111,11 +115,11 @@ export default function BlogIndexPage() {
             </div>
 
             <div className="font-mono text-[13px] text-[#5C5C5C] tabular-nums shrink-0">
-              ({String(BLOG_POSTS.length).padStart(2, "0")}) ARTICLES
+              ({String(posts.length).padStart(2, "0")}) ARTICLES
             </div>
           </div>
 
-          <BlogListClient posts={BLOG_POSTS} />
+          <BlogListClient posts={posts} />
         </div>
       </main>
 

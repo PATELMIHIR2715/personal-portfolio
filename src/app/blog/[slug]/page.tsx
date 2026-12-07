@@ -6,61 +6,43 @@ import { ArrowLeft, ArrowRight, Clock, Calendar, User } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
-import { BLOG_POSTS } from "@/data/blogData";
+import { getBlogBySlug, getBlogPosts } from "@/lib/cms/repository";
+import { buildSeoTitle, toIsoDate } from "@/lib/cms/seo";
+
+export const dynamicParams = true;
+export const revalidate = 300;
 
 const SITE_URL = "https://patelmihir.vercel.app";
-
-const MONTH_MAP: Record<string, string> = {
-  January: "01",
-  February: "02",
-  March: "03",
-  April: "04",
-  May: "05",
-  June: "06",
-  July: "07",
-  August: "08",
-  September: "09",
-  October: "10",
-  November: "11",
-  December: "12",
-};
-
-function toIsoDate(label: string): string {
-  const [monthName, year] = label.trim().split(/\s+/);
-  const month = MONTH_MAP[monthName] || "01";
-  const safeYear = /^\d{4}$/.test(year || "") ? year : "2026";
-  return `${safeYear}-${month}-15T09:00:00+05:30`;
-}
-
-function buildSeoTitle(title: string): string {
-  if (title.length <= 54) return title;
-  let trimmed = title.slice(0, 54).replace(/\s+\S*$/, "");
-  trimmed = trimmed.replace(/\s+(with|in|for|of|and|the|to|on|at|by|using|&|—|-)$/i, "").trim();
-  return trimmed || title.slice(0, 54);
-}
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({
+  const posts = await getBlogPosts();
+  return posts.map((post) => ({
     slug: post.slug,
   }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const post = await getBlogBySlug(slug);
   if (!post) return { title: "Article Not Found" };
 
   const canonical = `${SITE_URL}/blog/${post.slug}`;
   const publishedTime = toIsoDate(post.publishedAt);
-  const metaTitle = buildSeoTitle(post.title);
+  const metaTitle = buildSeoTitle(post.title, post.seoTitle);
+  const metaDesc = (post.seoDescription || post.excerpt).trim();
+  const ogImageUrl = post.coverImageUrl
+    ? post.coverImageUrl.startsWith("http")
+      ? post.coverImageUrl
+      : `${SITE_URL}${post.coverImageUrl}`
+    : `${canonical}/opengraph-image`;
 
   return {
     title: metaTitle,
-    description: post.excerpt,
+    description: metaDesc,
     keywords: [
       ...post.tags,
       post.category,
@@ -74,37 +56,43 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical,
     },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: post.seoTitle || post.title,
+      description: metaDesc,
       url: canonical,
       locale: "en_US",
       type: "article",
       publishedTime,
       authors: [post.author],
       tags: post.tags,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: post.title }],
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: metaTitle,
-      description: post.excerpt,
-      images: ["/twitter-image"],
+      description: metaDesc,
+      images: [ogImageUrl],
     },
   };
 }
 
 export default async function BlogPostPage({ params }: Props) {
   const resolvedParams = await params;
-  const currentIdx = BLOG_POSTS.findIndex((p) => p.slug === resolvedParams.slug);
-  const post = BLOG_POSTS[currentIdx];
+  const posts = await getBlogPosts();
+  const currentIdx = posts.findIndex((p) => p.slug === resolvedParams.slug);
+  const post = currentIdx >= 0 ? posts[currentIdx] : undefined;
 
   if (!post) {
     notFound();
   }
 
-  const nextPost = BLOG_POSTS[(currentIdx + 1) % BLOG_POSTS.length];
+  const nextPost = posts[(currentIdx + 1) % posts.length];
   const canonical = `${SITE_URL}/blog/${post.slug}`;
   const wordCount = post.content.trim().split(/\s+/).length;
+  const ogImageUrl = post.coverImageUrl
+    ? post.coverImageUrl.startsWith("http")
+      ? post.coverImageUrl
+      : `${SITE_URL}${post.coverImageUrl}`
+    : `${canonical}/opengraph-image`;
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -114,10 +102,10 @@ export default async function BlogPostPage({ params }: Props) {
         "@id": `${canonical}#article`,
         mainEntityOfPage: canonical,
         headline: post.title,
-        description: post.excerpt,
-        image: `${SITE_URL}/mihir-avatar.png`,
+        description: post.seoDescription || post.excerpt,
+        image: ogImageUrl,
         datePublished: toIsoDate(post.publishedAt),
-        dateModified: toIsoDate(post.publishedAt),
+        dateModified: post.updatedAt || toIsoDate(post.publishedAt),
         author: { "@id": `${SITE_URL}/#person` },
         publisher: { "@id": `${SITE_URL}/#person` },
         articleSection: post.category,
@@ -130,9 +118,28 @@ export default async function BlogPostPage({ params }: Props) {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
           { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-          { "@type": "ListItem", position: 3, name: post.title, item: canonical },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.category,
+            item: `${SITE_URL}/blog?category=${encodeURIComponent(post.category)}`,
+          },
+          { "@type": "ListItem", position: 4, name: post.title, item: canonical },
         ],
       },
+      ...(post.youtubeUrl
+        ? [
+            {
+              "@type": "VideoObject",
+              name: post.title,
+              description: post.seoDescription || post.excerpt,
+              thumbnailUrl: ogImageUrl,
+              uploadDate: toIsoDate(post.publishedAt),
+              contentUrl: post.youtubeUrl,
+              embedUrl: post.youtubeUrl,
+            },
+          ]
+        : []),
     ],
   };
 

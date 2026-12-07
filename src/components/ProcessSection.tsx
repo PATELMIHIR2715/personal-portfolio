@@ -9,12 +9,14 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
+import type { Education, Experience } from "@/data/portfolioData";
 import {
-  INITIAL_EXPERIENCES,
-  INITIAL_EDUCATION,
-  INITIAL_PERSONAL_INFO,
-  INITIAL_SKILL_CATEGORIES,
-} from "@/data/portfolioData";
+  DEFAULT_EDUCATION,
+  DEFAULT_EXPERIENCES,
+  DEFAULT_PROFILE,
+  DEFAULT_SKILL_CATEGORIES,
+} from "@/lib/cms/defaults";
+import type { ProfileRecord, SkillCategoryRecord } from "@/lib/cms/types";
 import { ArrowUpRight, FileText } from "lucide-react";
 import { LinkPreview } from "@/components/ui/link-preview";
 
@@ -251,11 +253,7 @@ function CapabilityCard({ cap, idx }: { cap: Capability; idx: number }) {
   );
 }
 
-function EducationCard({
-  edu,
-}: {
-  edu: (typeof INITIAL_EDUCATION)[number];
-}) {
+function EducationCard({ edu }: { edu: Education }) {
   const [hovered, setHovered] = React.useState(false);
   const { mouseX, mouseY, rotateX, rotateY, onMouseMove, onMouseLeave } =
     useCardPointer(2.5);
@@ -301,14 +299,14 @@ function TechStackCard({
   group,
   idx,
 }: {
-  group: (typeof INITIAL_SKILL_CATEGORIES)[number];
+  group: SkillCategoryRecord;
   idx: number;
 }) {
   const [cardHovered, setCardHovered] = React.useState(false);
   const [hoveredSkill, setHoveredSkill] = React.useState<string | null>(null);
   const [pinnedSkill, setPinnedSkill] = React.useState<string | null>(null);
 
-  const theme = CATEGORY_THEMES[group.category] ?? {
+  const theme = group.theme || CATEGORY_THEMES[group.category] || {
     glowRgb: "248, 208, 143",
     borderHover: "hover:border-[#F8D08F]/35",
     dotHex: "#F8D08F",
@@ -321,7 +319,15 @@ function TechStackCard({
   const activeName = hoveredSkill ?? pinnedSkill;
   const activeSkill = group.skills.find((s) => s.name === activeName) ?? null;
   const activeLevel = activeSkill?.level ? LEVEL_META[activeSkill.level] : null;
-  const activeProof = activeSkill ? SKILL_PROOF[activeSkill.name] : null;
+  const activeProof: SkillProof | null = activeSkill
+    ? activeSkill.proofLabel && activeSkill.proofHref
+      ? {
+          label: activeSkill.proofLabel,
+          href: activeSkill.proofHref,
+          external: activeSkill.proofExternal,
+        }
+      : SKILL_PROOF[activeSkill.name] ?? null
+    : null;
 
   return (
     <motion.div
@@ -447,7 +453,17 @@ function TechStackCard({
   );
 }
 
-export default function ProcessSection() {
+export default function ProcessSection({
+  profile = DEFAULT_PROFILE,
+  experiences = DEFAULT_EXPERIENCES,
+  education = DEFAULT_EDUCATION,
+  skillCategories = DEFAULT_SKILL_CATEGORIES,
+}: {
+  profile?: ProfileRecord;
+  experiences?: Experience[];
+  education?: Education[];
+  skillCategories?: SkillCategoryRecord[];
+}) {
   const prefersReduced = useReducedMotion();
   const pxRaw = useMotionValue(0);
   const pyRaw = useMotionValue(0);
@@ -547,8 +563,8 @@ export default function ProcessSection() {
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-            {INITIAL_SKILL_CATEGORIES.map((group, idx) => (
-              <TechStackCard key={group.category} group={group} idx={idx} />
+            {skillCategories.map((group, idx) => (
+              <TechStackCard key={group.id || group.category} group={group} idx={idx} />
             ))}
           </div>
         </div>
@@ -586,7 +602,7 @@ export default function ProcessSection() {
               with clean systems design.
             </h3>
             <p className="font-sans text-[15.5px] leading-[1.65] text-[#A3A3A3]">
-              {INITIAL_PERSONAL_INFO.longAbout}
+              {profile.longAbout}
             </p>
 
             {/* Clean Metric Trio */}
@@ -597,7 +613,7 @@ export default function ProcessSection() {
                 className="cursor-default"
               >
                 <div className="font-display text-[28px] font-medium text-[#EFE5D3] tabular-nums">
-                  {INITIAL_PERSONAL_INFO.yearsExp}
+                  {profile.yearsExp}
                 </div>
                 <div className="font-mono text-[11px] text-[#7A7A7A] uppercase mt-1">
                   Years Hands-On
@@ -609,7 +625,7 @@ export default function ProcessSection() {
                 className="cursor-default"
               >
                 <div className="font-display text-[28px] font-medium text-[#EFE5D3] tabular-nums">
-                  {INITIAL_PERSONAL_INFO.dsaSolved}
+                  {profile.dsaSolved}
                 </div>
                 <div className="font-mono text-[11px] text-[#7A7A7A] uppercase mt-1">
                   DSA Solved
@@ -621,17 +637,17 @@ export default function ProcessSection() {
                 className="cursor-default"
               >
                 <div className="font-display text-[28px] font-medium text-[#F6E37A] tabular-nums">
-                  1410
+                  {profile.codechefRating.split(" ")[0] || "1410"}
                 </div>
                 <div className="font-mono text-[11px] text-[#7A7A7A] uppercase mt-1">
-                  CodeChef 2★
+                  CodeChef {profile.codechefRating.match(/\(([^)]+)\)/)?.[1] || "2★"}
                 </div>
               </motion.div>
             </div>
 
             <div className="pt-2">
               <a
-                href={INITIAL_PERSONAL_INFO.resumePath}
+                href={profile.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#EFE5D3] text-[#141414] font-sans text-[13.5px] font-medium hover:bg-white transition-colors"
@@ -650,7 +666,7 @@ export default function ProcessSection() {
                 EXPERIENCE
               </div>
               <div className="border-t border-[#262626]">
-                {INITIAL_EXPERIENCES.map((exp, idx) => (
+                {experiences.map((exp, idx) => (
                   <motion.div
                     key={exp.id}
                     initial={{ opacity: 0, y: 14 }}
@@ -712,7 +728,7 @@ export default function ProcessSection() {
                 EDUCATION
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {INITIAL_EDUCATION.map((edu) => (
+                {education.map((edu) => (
                   <EducationCard key={edu.degree} edu={edu} />
                 ))}
               </div>
