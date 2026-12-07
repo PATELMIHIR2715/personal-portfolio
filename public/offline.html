@@ -113,65 +113,6 @@
         line-height: 1.6;
         color: var(--muted);
         max-width: 560px;
-        margin-bottom: 36px;
-      }
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        align-items: center;
-      }
-      .btn-retry {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        height: 40px;
-        padding: 0 46px 0 18px;
-        border-radius: 9999px;
-        border: 1px solid var(--ink);
-        background: var(--ink);
-        color: #ffffff;
-        font-size: 13.5px;
-        font-weight: 500;
-        cursor: pointer;
-        overflow: hidden;
-        transition: background-color 0.25s ease, color 0.25s ease;
-      }
-      .btn-retry:hover {
-        background: #ffffff;
-        color: var(--ink);
-      }
-      .btn-retry .circle {
-        position: absolute;
-        right: 4px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 30px;
-        height: 30px;
-        border-radius: 9999px;
-        background: #ffffff;
-        color: var(--ink);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 14px;
-      }
-      .btn-secondary {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        height: 40px;
-        padding: 0 20px;
-        border-radius: 9999px;
-        border: 1px solid var(--border);
-        background: var(--paper);
-        color: var(--ink);
-        text-decoration: none;
-        font-size: 13.5px;
-        font-weight: 500;
-      }
-      .btn-secondary:hover {
-        border-color: var(--ink);
       }
       footer {
         border-top: 1px solid var(--border);
@@ -210,25 +151,14 @@
 
       <h1>You’re offline right now.</h1>
       <p class="lead">
-        This route hasn’t been cached yet. Pages you’ve already visited work offline automatically, and this screen will reload as soon as your connection returns.
+        No internet connection detected. This page will reload automatically once you’re back online.
       </p>
-
-      <div class="actions">
-        <button type="button" class="btn-retry" onclick="window.location.reload()">
-          <span>Retry connection</span>
-          <span class="circle" aria-hidden="true">↻</span>
-        </button>
-        <a href="/" class="btn-secondary">
-          <span>Open cached home</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
     </main>
 
     <footer>
       <div class="footer-inner">
         <span>© 2026 MIHIR PATEL · GANDHINAGAR / AHMEDABAD</span>
-        <span>LOCAL CACHE FALLBACK</span>
+        <span>OFFLINE</span>
       </div>
     </footer>
 
