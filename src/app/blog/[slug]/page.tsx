@@ -32,6 +32,13 @@ function toIsoDate(label: string): string {
   return `${safeYear}-${month}-15T09:00:00+05:30`;
 }
 
+function buildSeoTitle(title: string): string {
+  if (title.length <= 54) return title;
+  let trimmed = title.slice(0, 54).replace(/\s+\S*$/, "");
+  trimmed = trimmed.replace(/\s+(with|in|for|of|and|the|to|on|at|by|using|&|—|-)$/i, "").trim();
+  return trimmed || title.slice(0, 54);
+}
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
@@ -49,47 +56,39 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const canonical = `${SITE_URL}/blog/${post.slug}`;
   const publishedTime = toIsoDate(post.publishedAt);
+  const metaTitle = buildSeoTitle(post.title);
 
   return {
-    title: post.title,
+    title: metaTitle,
     description: post.excerpt,
     keywords: [
       ...post.tags,
       post.category,
       "Mihir Patel",
-      "Patel Mihir",
       "patelmihir2715",
-      "Mihir 2715",
-      "Mihir Patel Blog",
-      "Mihir Gandhinagar",
       "Full Stack Engineering",
+      "System Design",
     ],
     authors: [{ name: post.author, url: SITE_URL }],
     alternates: {
       canonical,
     },
     openGraph: {
-      title: `${post.title} | Mihir Patel`,
+      title: post.title,
       description: post.excerpt,
       url: canonical,
+      locale: "en_US",
       type: "article",
       publishedTime,
       authors: [post.author],
       tags: post.tags,
-      images: [
-        {
-          url: "/mihir-avatar.png",
-          width: 800,
-          height: 800,
-          alt: post.title,
-        },
-      ],
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title: metaTitle,
       description: post.excerpt,
-      images: ["/mihir-avatar.png"],
+      images: ["/twitter-image"],
     },
   };
 }

@@ -563,7 +563,10 @@ export default function HeroScrollStory() {
       <section className="gf-trackA" id="gf-top">
         <div className="gf-stageA">
           {/* Scene 1 Headline: Pixel Icons Morphing Into Letters */}
-          <h1 className="gf-h1" aria-label={headline}>
+          <h1 className="gf-h1">
+            <span className="sr-only">
+              Mihir in Motion — Mihir Patel, Full Stack Developer building React, TypeScript, Node.js and PostgreSQL systems
+            </span>
             <span className="gf-h1row" aria-hidden="true">
               {chars.map((c, i) => {
                 const ni = chars.slice(0, i).filter((x) => x !== " ").length;

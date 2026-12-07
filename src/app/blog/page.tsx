@@ -12,18 +12,16 @@ const SITE_URL = "https://patelmihir.vercel.app";
 export const metadata: Metadata = {
   title: "Engineering Blog — Systems, Redis, RBAC & React",
   description:
-    "27 engineering articles by Mihir Patel (patelmihir2715, Gandhinagar) on system design, Redis & BullMQ queues, PostgreSQL indexing & transactions, RBAC security, Docker CI/CD, Next.js, and React performance.",
+    "27 engineering articles by Mihir Patel (patelmihir2715) on distributed system design, Redis & BullMQ queues, PostgreSQL indexing & concurrency, RBAC security, Docker CI/CD, and Next.js performance.",
   keywords: [
     "Mihir Patel Blog",
-    "Patel Mihir Engineering",
     "patelmihir2715 Blog",
-    "Mihir Patel 2715",
-    "Mihir Gandhinagar Developer",
-    "Redis BullMQ Node.js",
+    "Redis BullMQ Node.js Queues",
     "PostgreSQL Indexing Transactions",
-    "RBAC React Node.js",
-    "System Design India",
-    "Next.js Architecture",
+    "RBAC React Node.js Architecture",
+    "System Design Engineering Notes",
+    "Next.js App Router Performance",
+    "Full Stack Engineering",
   ],
   alternates: {
     canonical: `${SITE_URL}/blog`,
@@ -31,17 +29,18 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Engineering Blog | Mihir Patel (patelmihir2715)",
     description:
-      "27 engineering deep dives by Mihir Patel on system design, Redis, BullMQ, PostgreSQL, RBAC, React performance, Docker CI/CD, and developer tooling.",
+      "27 technical deep dives by Mihir Patel on system design, Redis, BullMQ, PostgreSQL, RBAC, React performance, Docker CI/CD, and developer tooling.",
     url: `${SITE_URL}/blog`,
+    locale: "en_US",
     type: "website",
-    images: ["/mihir-avatar.png"],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Mihir Patel Engineering Blog" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Engineering Blog | Mihir Patel",
     description:
       "27 technical writeups on Node.js, PostgreSQL, Redis, React, and system architecture by Mihir Patel.",
-    images: ["/mihir-avatar.png"],
+    images: ["/twitter-image"],
   },
 };
 
@@ -55,7 +54,7 @@ export default function BlogIndexPage() {
         url: `${SITE_URL}/blog`,
         name: "Mihir Patel Engineering Blog",
         description:
-          "Production architecture notes and engineering tutorials by Mihir Patel (Gandhinagar, India).",
+          "Production architecture notes and engineering tutorials by Mihir Patel (patelmihir2715).",
         publisher: { "@id": `${SITE_URL}/#person` },
         blogPost: BLOG_POSTS.map((post) => ({
           "@type": "BlogPosting",

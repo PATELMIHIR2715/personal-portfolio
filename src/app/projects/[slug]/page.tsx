@@ -38,18 +38,15 @@ export async function generateMetadata({
 
   const canonical = `${SITE_URL}/projects/${project.id}`;
   return {
-    title: `${project.title} — ${project.subtitle} | Case Study`,
+    title: `${project.title} — ${project.subtitle}`,
     description: `${project.tagline} Built by Mihir Patel (${project.stack.slice(0, 4).join(", ")}).`,
     keywords: [
       project.title,
       project.subtitle,
       ...project.stack,
       "Mihir Patel",
-      "Patel Mihir",
       "patelmihir2715",
-      "Mihir 2715",
-      "Mihir Patel Projects",
-      "Mihir Gandhinagar",
+      "Full Stack Case Study",
     ],
     authors: [{ name: "Mihir Patel", url: SITE_URL }],
     alternates: {
@@ -59,21 +56,15 @@ export async function generateMetadata({
       title: `${project.title} — Case Study | Mihir Patel`,
       description: project.tagline,
       url: canonical,
+      locale: "en_US",
       type: "article",
-      images: [
-        {
-          url: "/mihir-avatar.png",
-          width: 800,
-          height: 800,
-          alt: `${project.title} — Mihir Patel Case Study`,
-        },
-      ],
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${project.title} — Mihir Patel Case Study` }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.title} — Case Study`,
       description: project.tagline,
-      images: ["/mihir-avatar.png"],
+      images: ["/twitter-image"],
     },
   };
 }
@@ -113,8 +104,12 @@ export default async function ProjectCaseStudyPage({
         name: project.title,
         description: project.description,
         url: project.live || project.github || canonical,
+        mainEntityOfPage: canonical,
         applicationCategory: "DeveloperApplication",
         operatingSystem: "Web",
+        programmingLanguage: project.stack,
+        featureList: project.highlights,
+        ...(project.github ? { codeRepository: project.github } : {}),
         author: { "@id": `${SITE_URL}/#person` },
         creator: { "@id": `${SITE_URL}/#person` },
         keywords: [...project.stack, "Mihir Patel", "patelmihir2715"].join(", "),
