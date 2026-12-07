@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   motion,
   useMotionTemplate,
@@ -14,8 +15,88 @@ import {
   INITIAL_PERSONAL_INFO,
   INITIAL_SKILL_CATEGORIES,
 } from "@/data/portfolioData";
-import { FileText } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import { LinkPreview } from "@/components/ui/link-preview";
+
+type SkillProof = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
+type CategoryTheme = {
+  glowRgb: string;
+  borderHover: string;
+  dotHex: string;
+};
+
+const CATEGORY_THEMES: Record<string, CategoryTheme> = {
+  "Frontend Development": {
+    glowRgb: "244, 163, 239",
+    borderHover: "hover:border-[#F4A3EF]/35",
+    dotHex: "#F4A3EF",
+  },
+  "Backend & Databases": {
+    glowRgb: "248, 208, 143",
+    borderHover: "hover:border-[#F8D08F]/35",
+    dotHex: "#F8D08F",
+  },
+  "Architecture & Tools": {
+    glowRgb: "166, 205, 248",
+    borderHover: "hover:border-[#A6CDF8]/35",
+    dotHex: "#A6CDF8",
+  },
+  "Languages & Problem Solving": {
+    glowRgb: "157, 229, 124",
+    borderHover: "hover:border-[#9DE57C]/35",
+    dotHex: "#9DE57C",
+  },
+};
+
+const LEVEL_META = {
+  Advanced: {
+    dot: "bg-[#D4430C]",
+    text: "text-[#F8A07A]",
+    label: "Advanced",
+  },
+  Proficient: {
+    dot: "bg-[#F8D08F]",
+    text: "text-[#F8D08F]",
+    label: "Proficient",
+  },
+  Familiar: {
+    dot: "bg-[#8E8E8E]",
+    text: "text-[#A3A3A3]",
+    label: "Familiar",
+  },
+} as const;
+
+const SKILL_PROOF: Record<string, SkillProof> = {
+  "React.js": { label: "OpenXcell (Speed) · Motibhai", href: "/projects/motibhai-amin" },
+  TypeScript: { label: "CarpoolApp · OpenXcell", href: "/projects/carpool-app" },
+  "Next.js": { label: "Portfolio SSR & Engineering Blog", href: "/blog" },
+  "Tailwind CSS": { label: "Portfolio Design System", href: "/#work" },
+  "Material UI": { label: "Motibhai Portal · Panarait", href: "/projects/motibhai-amin" },
+  "Formik & Zod": { label: "OpenXcell PromoCode & KYB", href: "/#about" },
+  "Node.js & Express": { label: "CarpoolApp 50+ APIs · Motibhai", href: "/projects/carpool-app" },
+  "PostgreSQL & SQL": { label: "CarpoolApp 9-Table Schema", href: "/projects/carpool-app" },
+  "Prisma ORM": { label: "CarpoolApp Atomic Booking", href: "/projects/carpool-app" },
+  "Redis Caching": { label: "OTP TTL & BullMQ Queues", href: "/blog/redis-bullmq-background-queues" },
+  "Socket.io WebSockets": { label: "CarpoolApp Live Chat & Seats", href: "/projects/carpool-app" },
+  "BullMQ Job Queues": { label: "CarpoolApp Async Queues", href: "/projects/carpool-app" },
+  MongoDB: { label: "Motibhai · Tournament Engine", href: "/projects/tournament-app" },
+  "REST API Design": { label: "CarpoolApp · DevTool Proxy", href: "/projects/custom-api-tooling" },
+  "Role-Based Access Control (RBAC)": { label: "Motibhai 7-Role Matrix", href: "/projects/motibhai-amin" },
+  "SDK & API Integrations": { label: "Sumsub KYB · Notion Sync", href: "/#about" },
+  "Git & GitHub": { label: "OpenXcell · OSS Repositories", href: "https://github.com/PATELMIHIR2715", external: true },
+  Docker: { label: "CarpoolApp Container Stack", href: "/projects/carpool-app" },
+  "GitHub Actions (CI/CD)": { label: "CarpoolApp 6-Stage Pipeline", href: "/projects/carpool-app" },
+  "JavaScript / TypeScript": { label: "Full Stack Production Systems", href: "/#work" },
+  Java: { label: "CS Fundamentals & Backend", href: "/#about" },
+  "C++": { label: "CodeChef 2★ (1410) Practice", href: "https://www.codechef.com/users/patelmihir2715", external: true },
+  PHP: { label: "WP Admin To-Do Plugin", href: "/projects/wordpress-todo-plugin" },
+  "Data Structures & Algorithms": { label: "600+ Solved on LeetCode", href: "https://leetcode.com/u/patelmihir/", external: true },
+};
 
 type Capability = {
   sticker: string;
@@ -215,6 +296,157 @@ function EducationCard({
   );
 }
 
+/** Interactive stack category card revealing proficiency level and shipped project proof. */
+function TechStackCard({
+  group,
+  idx,
+}: {
+  group: (typeof INITIAL_SKILL_CATEGORIES)[number];
+  idx: number;
+}) {
+  const [cardHovered, setCardHovered] = React.useState(false);
+  const [hoveredSkill, setHoveredSkill] = React.useState<string | null>(null);
+  const [pinnedSkill, setPinnedSkill] = React.useState<string | null>(null);
+
+  const theme = CATEGORY_THEMES[group.category] ?? {
+    glowRgb: "248, 208, 143",
+    borderHover: "hover:border-[#F8D08F]/35",
+    dotHex: "#F8D08F",
+  };
+
+  const { mouseX, mouseY, rotateX, rotateY, onMouseMove, onMouseLeave } =
+    useCardPointer(2);
+  const spotlight = useMotionTemplate`radial-gradient(240px circle at ${mouseX}px ${mouseY}px, rgba(${theme.glowRgb}, 0.11), transparent 72%)`;
+
+  const activeName = hoveredSkill ?? pinnedSkill;
+  const activeSkill = group.skills.find((s) => s.name === activeName) ?? null;
+  const activeLevel = activeSkill?.level ? LEVEL_META[activeSkill.level] : null;
+  const activeProof = activeSkill ? SKILL_PROOF[activeSkill.name] : null;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.45, delay: idx * 0.06 }}
+      style={{ rotateX, rotateY, transformPerspective: 800 }}
+      onMouseMove={onMouseMove}
+      onMouseEnter={() => setCardHovered(true)}
+      onMouseLeave={() => {
+        setCardHovered(false);
+        setHoveredSkill(null);
+        onMouseLeave();
+      }}
+      className={`group relative h-full rounded-2xl bg-[#161616] border border-[#242424] ${theme.borderHover} p-4 flex flex-col justify-between gap-4 transition-colors duration-300 overflow-hidden`}
+    >
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
+        style={{ background: spotlight, opacity: cardHovered ? 1 : 0 }}
+      />
+
+      <div className="relative z-10 space-y-3">
+        {/* Top Row: Category Name + Fixed-Slot Count / Proficiency Badge */}
+        <div className="flex items-center justify-between gap-2 min-h-[16px]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#EFE5D3]/85 truncate">
+            {group.category}
+          </span>
+          {activeLevel ? (
+            <span
+              className={`inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.05em] shrink-0 ${activeLevel.text}`}
+            >
+              <span className={`w-1.5 h-1.5 rounded-full ${activeLevel.dot}`} />
+              <span>{activeLevel.label}</span>
+            </span>
+          ) : (
+            <span className="font-mono text-[10.5px] text-[#5C5C5C] tabular-nums shrink-0">
+              {String(group.skills.length).padStart(2, "0")}
+            </span>
+          )}
+        </div>
+
+        {/* Interactive Skill Pills */}
+        <div className="flex flex-wrap gap-1.5">
+          {group.skills.map((skill) => {
+            const isActive = activeName === skill.name;
+            const isPinned = pinnedSkill === skill.name;
+            const levelMeta = skill.level ? LEVEL_META[skill.level] : null;
+            const muted = Boolean(activeName) && !isActive;
+
+            return (
+              <button
+                key={skill.name}
+                type="button"
+                aria-pressed={isPinned}
+                onMouseEnter={() => setHoveredSkill(skill.name)}
+                onFocus={() => setHoveredSkill(skill.name)}
+                onBlur={() => setHoveredSkill(null)}
+                onClick={() =>
+                  setPinnedSkill((prev) =>
+                    prev === skill.name ? null : skill.name
+                  )
+                }
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-mono text-[11px] transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EFE5D3] ${
+                  isActive
+                    ? "-translate-y-0.5 bg-[#222222] border-[#EFE5D3]/45 text-white shadow-sm"
+                    : muted
+                      ? "bg-[#1B1B1B] border-[#262626] text-[#7A7A7A] opacity-55"
+                      : "bg-[#1E1E1E] border-[#2B2B2B] text-[#B5B5B5] hover:border-[#EFE5D3]/35 hover:text-[#EFE5D3]"
+                }`}
+              >
+                {levelMeta && (
+                  <span
+                    aria-hidden="true"
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 transition-opacity ${levelMeta.dot} ${
+                      isActive ? "opacity-100" : "opacity-65"
+                    }`}
+                  />
+                )}
+                <span>{skill.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Bottom Fixed-Height Shipped Proof Slot */}
+      <div className="relative z-10 pt-2.5 border-t border-[#222222] min-h-[30px] flex items-center justify-between gap-2">
+        {activeProof ? (
+          activeProof.external ? (
+            <a
+              href={activeProof.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-between w-full gap-1.5 font-mono text-[10.5px] text-[#EFE5D3] hover:text-[#D4430C] transition-colors truncate"
+            >
+              <span className="truncate">
+                <span className="text-[#7A7A7A]">Proof:</span>{" "}
+                {activeProof.label}
+              </span>
+              <ArrowUpRight className="w-3 h-3 text-[#D4430C] shrink-0" />
+            </a>
+          ) : (
+            <Link
+              href={activeProof.href}
+              className="inline-flex items-center justify-between w-full gap-1.5 font-mono text-[10.5px] text-[#EFE5D3] hover:text-[#D4430C] transition-colors truncate"
+            >
+              <span className="truncate">
+                <span className="text-[#7A7A7A]">Shipped:</span>{" "}
+                {activeProof.label}
+              </span>
+              <ArrowUpRight className="w-3 h-3 text-[#D4430C] shrink-0" />
+            </Link>
+          )
+        ) : (
+          <span className="font-mono text-[10.5px] text-[#5C5C5C] truncate">
+            Hover or click pill for proof &amp; level
+          </span>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
 export default function ProcessSection() {
   const prefersReduced = useReducedMotion();
   const pxRaw = useMotionValue(0);
@@ -297,31 +529,26 @@ export default function ProcessSection() {
           ))}
         </div>
 
-        {/* Scannable Technical Stack Matrix */}
+        {/* Scannable Technical Stack Matrix (Interactive Proficiency + Proof) */}
         <div className="mt-10 pt-8 border-t border-[#202020]">
-          <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#7A7A7A] mb-4">
-            TECHNICAL STACK &amp; SYSTEMS TOOLING
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#7A7A7A]">
+              TECHNICAL STACK &amp; SYSTEMS TOOLING
+            </div>
+            <div className="flex items-center gap-3 font-mono text-[10.5px] text-[#7A7A7A]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D4430C]" />
+                Advanced
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#F8D08F]" />
+                Proficient
+              </span>
+            </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {INITIAL_SKILL_CATEGORIES.map((group) => (
-              <div
-                key={group.category}
-                className="rounded-2xl bg-[#161616] border border-[#242424] p-4 space-y-2.5"
-              >
-                <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#EFE5D3]/80">
-                  {group.category}
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill.name}
-                      className="px-2 py-0.5 rounded-full bg-[#1E1E1E] border border-[#2B2B2B] font-mono text-[11px] text-[#B5B5B5]"
-                    >
-                      {skill.name}
-                    </span>
-                  ))}
-                </div>
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            {INITIAL_SKILL_CATEGORIES.map((group, idx) => (
+              <TechStackCard key={group.category} group={group} idx={idx} />
             ))}
           </div>
         </div>
