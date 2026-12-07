@@ -4,8 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { FileText, Menu, X } from "lucide-react";
-import { INITIAL_PERSONAL_INFO } from "@/data/portfolioData";
+import { Menu, X } from "lucide-react";
 import ArrowFillButton from "@/components/ui/arrow-fill-button";
 
 const NAV_LINKS = [
@@ -201,18 +200,8 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right: Resume link + Rounded pill CTA + mobile trigger */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          <a
-            href={INITIAL_PERSONAL_INFO.resumePath}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-1.5 h-[38px] sm:h-[40px] px-4 rounded-full border border-[#EAEAEA] bg-white text-[13px] font-medium text-[#5C5C5C] hover:border-[#141414] hover:text-[#141414] transition-colors whitespace-nowrap"
-          >
-            <FileText className="w-3.5 h-3.5 text-[#D4430C]" aria-hidden="true" />
-            <span>Resume</span>
-          </a>
-
+        {/* Right: Rounded pill CTA + mobile trigger */}
+        <div className="flex items-center gap-3">
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -265,16 +254,6 @@ export default function Navbar() {
                   {item.label}
                 </Link>
               ))}
-              <a
-                href={INITIAL_PERSONAL_INFO.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center gap-2 py-2 font-sans text-[16px] font-medium text-[#141414]"
-              >
-                <FileText className="w-4 h-4 text-[#D4430C]" aria-hidden="true" />
-                <span>Resume (PDF)</span>
-              </a>
             </nav>
           </motion.div>
         )}
