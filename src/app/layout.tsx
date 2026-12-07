@@ -247,7 +247,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(window.location.pathname==='/'&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('mp-loading');}}catch(e){}",
+              "try{if(window.location.pathname==='/'&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches&&!sessionStorage.getItem('mp_seen_loader')){document.documentElement.classList.add('mp-loading');}}catch(e){}",
           }}
         />
         <script

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Clock, Search, X } from "lucide-react";
 import type { BlogCategory, BlogPost } from "@/data/blogTypes";
 
 const CATEGORY_PILL: Record<BlogCategory, string> = {
@@ -18,6 +18,7 @@ const CATEGORY_PILL: Record<BlogCategory, string> = {
 
 export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
   const [selected, setSelected] = useState<"All" | BlogCategory>("All");
+  const [query, setQuery] = useState("");
 
   const categories = useMemo(() => {
     const counts = new Map<BlogCategory, number>();
@@ -27,15 +28,50 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
     return Array.from(counts.entries());
   }, [posts]);
 
-  const visible = useMemo(
-    () => (selected === "All" ? posts : posts.filter((p) => p.category === selected)),
-    [posts, selected]
-  );
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return posts.filter((p) => {
+      if (selected !== "All" && p.category !== selected) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.excerpt.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [posts, selected, query]);
 
   return (
     <>
-      {/* Minimal Category Filter Bar */}
-      <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-2 pb-6 sm:pb-8 -mx-6 px-6 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {/* Minimal Search + Category Filter Bar */}
+      <div className="space-y-4 pb-6 sm:pb-8">
+        <div className="relative max-w-md">
+          <Search
+            className="pointer-events-none w-4 h-4 text-[#7A7A7A] absolute left-4 top-1/2 -translate-y-1/2"
+            aria-hidden="true"
+          />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={`Search ${posts.length} articles (Redis, RBAC, React...)`}
+            aria-label="Search engineering articles"
+            className="w-full h-11 pl-11 pr-10 rounded-full border border-[#EAEAEA] bg-white font-sans text-[14px] text-[#141414] placeholder:text-[#8E8E8E] focus:outline-none focus:border-[#141414] transition-colors"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="Clear search query"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#7A7A7A] hover:text-[#141414]"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-2 -mx-6 px-6 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
           type="button"
           onClick={() => setSelected("All")}
@@ -65,11 +101,16 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
             </button>
           );
         })}
+        </div>
       </div>
 
       {/* Consistent Editorial Row List */}
       <div className="border-t border-[#EAEAEA]">
-        {visible.map((post) => (
+        {visible.length === 0 ? (
+          <div className="py-12 text-center font-mono text-[13px] text-[#5C5C5C]">
+            No articles match &ldquo;{query}&rdquo; in {selected}.
+          </div>
+        ) : visible.map((post) => (
           <article
             key={post.slug}
             className="group border-b border-[#EAEAEA] hover:bg-white transition-colors duration-150"

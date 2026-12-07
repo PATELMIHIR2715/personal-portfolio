@@ -66,11 +66,11 @@ export const INITIAL_PERSONAL_INFO: PersonalInfo = {
   name: "Mihir Patel",
   title: "Full Stack Developer",
   shortBio: "Full Stack Developer building web applications and backend systems with React.js, TypeScript, Node.js, and PostgreSQL — focused on scalable architecture and clean code.",
-  longAbout: "Mihir is a Full Stack Developer currently at OpenXcell, where he works across the stack on web applications and payment infrastructure. He focuses on building responsive React interfaces, secure Node.js APIs, Role-Based Access Control (RBAC) permission systems, and scalable database schemas. Outside of work, he builds full-stack systems from scratch — including a real-time carpooling platform with WebSockets and background queues — and practices competitive programming with 600+ DSA problems solved.",
+  longAbout: "Mihir is a Full Stack Developer at OpenXcell (Speed), where he engineers production crypto payment and KYB verification systems serving 550+ merchants globally. He focuses on config-driven React interfaces, secure Node.js APIs, multi-role RBAC permission engines, and resilient PostgreSQL/Redis architectures. Outside work, he builds real-time systems like CarpoolApp (50+ APIs, BullMQ, Socket.io) and has solved 600+ DSA problems (CodeChef 2★, 1410).",
   location: "Gandhinagar / Ahmedabad, Gujarat, India",
   email: "patelmihir2712005@gmail.com",
   phone: "+91 8160628914",
-  resumePath: "/MihirPatel_Resume.docx",
+  resumePath: "/MihirPatel_Resume.pdf",
   photoPath: "/mihir-avatar.png",
   github: "https://github.com/PATELMIHIR2715",
   linkedin: "https://www.linkedin.com/in/patelmihir2715/",
@@ -91,17 +91,16 @@ export const INITIAL_EXPERIENCES: Experience[] = [
   {
     id: "openxcell",
     role: "Full Stack Developer",
-    company: "OpenXcell",
+    company: "OpenXcell (Speed)",
     location: "Ahmedabad, India",
     period: "Aug 2025 – Present",
     description: [
-      "Engineered full-stack features for production web applications handling real-time data using React.js, TypeScript, Node.js, and PostgreSQL.",
-      "Developed Role-Based Access Control (RBAC) authorization engines, secure user permission matrices, and compliant onboarding flows.",
-      "Architected config-driven UI component systems reducing form development time across teams.",
-      "Built developer tooling for internal API testing, proxy requests, and documentation sync.",
-      "Optimized React component rendering performance and implemented clean state management."
+      "Engineered full-stack features for crypto payment infrastructure (tryspeed.com) serving 550+ merchants across 190+ countries with React.js, TypeScript, Node.js, and PostgreSQL.",
+      "Integrated Sumsub KYB verification across 4 states for 500+ businesses and led migration from Persona with mapper-driven architecture.",
+      "Architected config-driven form builder (schema & renderer registries), cutting new form development time by 40%.",
+      "Built internal API developer tooling platform (mock engine, proxy layer, Notion sync) and PromoCode Zod/Formik workflows."
     ],
-    skills: ["React.js", "TypeScript", "Node.js", "PostgreSQL", "REST APIs", "Formik", "Zod"]
+    skills: ["React.js", "TypeScript", "Node.js", "PostgreSQL", "Sumsub KYB", "Formik", "Zod"]
   },
   {
     id: "panarait",
@@ -110,9 +109,9 @@ export const INITIAL_EXPERIENCES: Experience[] = [
     location: "Ahmedabad, India",
     period: "Nov 2024 – Apr 2025",
     description: [
-      "Contributed to frontend and backend features of live production web applications.",
-      "Built reusable React component libraries reducing development cycles across modules.",
-      "Integrated REST APIs and implemented strict input validation ensuring data consistency."
+      "Contributed full-stack features to live production web applications serving 1,000+ active users in an Agile team of 6.",
+      "Built 10+ reusable React + Material UI components from Figma specs, reducing UI implementation cycles by ~30%.",
+      "Integrated REST APIs and implemented strict input validation ensuring cross-module data consistency."
     ],
     skills: ["React.js", "Material UI", "TypeScript", "REST APIs", "Git"]
   },
@@ -123,9 +122,9 @@ export const INITIAL_EXPERIENCES: Experience[] = [
     location: "Remote",
     period: "Jan 2024 – Nov 2024",
     description: [
-      "Delivered production web applications for government and publishing clients.",
-      "Built Motibhai Amin Award System (dol-gialib.com) for Gujarat Government State Library with multi-role RBAC and automated PDF reporting.",
-      "Managed end-to-end development lifecycle from system design to client deployment."
+      "Delivered 2 live production web applications end-to-end for government and publishing clients.",
+      "Built Motibhai Amin Award Portal (dol-gialib.com) for Gujarat Government State Library in 3–4 months with 7-role RBAC and automated PDF/Excel exports.",
+      "Managed complete lifecycle from system design and schema modeling to production deployment."
     ],
     skills: ["React.js", "Node.js", "MongoDB", "Express", "JWT", "RBAC"]
   }
@@ -147,6 +146,7 @@ export const INITIAL_PROJECTS: Project[] = [
       "Cron job automation for trip lifecycles and waitlist auto-booking"
     ],
     github: "https://github.com/PATELMIHIR2715/CarPooling-Backend",
+    live: "https://carpooling-umber.vercel.app",
     featured: true
   },
   {
@@ -162,7 +162,7 @@ export const INITIAL_PROJECTS: Project[] = [
       "Automated evaluation engine ranking libraries across 9 categories",
       "Automated PDF and Excel report generation for government reporting"
     ],
-    live: "http://dol-gialib.com",
+    live: "https://dol-gialib.com",
     featured: true
   },
   {

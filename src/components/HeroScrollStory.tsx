@@ -4,6 +4,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { FlowButton } from "@/components/ui/flow-button";
+import { INITIAL_PERSONAL_INFO } from "@/data/portfolioData";
 
 type CardItem = {
   id: string;
@@ -265,7 +266,7 @@ export default function HeroScrollStory() {
       W = stageA.clientWidth;
       H = stageA.clientHeight;
       narrow = W < 700;
-      cw = narrow ? Math.min(W * 0.3, H * 0.2) : Math.min(W * 0.165, H * 0.29, 270);
+      cw = narrow ? Math.min(W * 0.3, H * 0.2) : Math.min(W * 0.15, H * 0.255, 248);
       ch = cw * (4 / 3);
       root.style.setProperty("--gf-cw", (cw * 1.15).toFixed(1) + "px");
       computeScatter();
@@ -419,8 +420,8 @@ export default function HeroScrollStory() {
       const rise = H * (narrow ? 0.12 : 0.16) * e2;
       put(h2, "margin-top", (-rise).toFixed(1) + "px");
       const arcTop = Math.max(
-        H * (narrow ? 0.6 : 0.57) + ch * 0.5,
-        ctaBottom - H * (narrow ? 0.12 : 0.16) + 22 + ch * 0.575
+        H * (narrow ? 0.57 : 0.535) + ch * 0.48,
+        ctaBottom - H * (narrow ? 0.12 : 0.16) + 20 + ch * 0.54
       );
       const cwm = cw * 1.15;
       const chm = ch * 1.15;
@@ -429,7 +430,8 @@ export default function HeroScrollStory() {
         const st = PILE[i];
         const it = intro ? easeBack((t - (360 + i * 65)) / 720) : 1;
         const px = W / 2 + st[0] * cw;
-        const py = st[1] * H + (1 - it) * H * 0.55;
+        const pyRatio = narrow && st[1] < 1.2 ? mix(0.72, st[1], 0.45) : st[1];
+        const py = pyRatio * H + (1 - it) * H * 0.55;
         const pr = st[2];
         const ps = 1 / 1.15;
         const sc = scat[i] || [px, py, pr];
@@ -594,12 +596,44 @@ export default function HeroScrollStory() {
             <PixelIcon name="plane" />
           </span>
 
-          {/* Focused Role & Scroll Indicator */}
+          {/* Focused Role, Quick Recruiter Actions & Scroll Indicator */}
           <div className="gf-hero-meta">
             <p className="font-sans text-[14px] sm:text-[16px] leading-[1.45] text-[#5C5C5C] text-balance">
-              Building React, TypeScript, Node.js &amp; PostgreSQL systems
+              Full Stack Developer @ OpenXcell · React, TypeScript, Node.js &amp; PostgreSQL
             </p>
-            <div className="gf-scroll-hint font-mono text-[11px] uppercase tracking-[0.08em] text-[#8E8E8E]">
+            <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <a
+                href="#work"
+                onClick={(e) => {
+                  const target = document.getElementById("work");
+                  if (!target) return;
+                  e.preventDefault();
+                  const lenis = (window as unknown as { __lenis?: { resize: () => void; scrollTo: (t: number, opts?: object) => void } }).__lenis;
+                  const mt = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+                  const y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - mt));
+                  if (lenis) {
+                    lenis.resize();
+                    lenis.scrollTo(y, { duration: 0.9 });
+                  } else {
+                    window.scrollTo({ top: y, behavior: "smooth" });
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#141414] text-white font-sans text-[12.5px] font-medium hover:bg-[#D4430C] transition-colors"
+              >
+                <span>View Work</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                href={INITIAL_PERSONAL_INFO.resumePath}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#D4D4D4] bg-white/95 text-[#141414] font-sans text-[12.5px] font-medium hover:border-[#141414] transition-colors"
+              >
+                <span>Resume (PDF)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div className="gf-scroll-hint font-mono text-[11px] uppercase tracking-[0.08em] text-[#8E8E8E] pt-0.5">
               Scroll to explore ↓
             </div>
           </div>
@@ -714,7 +748,7 @@ const HERO_CSS = `
 }
 .gf-trackA {
   position: relative;
-  height: calc(var(--gf-h) * 6.4);
+  height: calc(var(--gf-h) * 4.4);
 }
 .gf-stageA {
   position: sticky;
@@ -1063,6 +1097,14 @@ const HERO_CSS = `
   background: #000000;
   opacity: 0;
   pointer-events: none;
+}
+@media (max-width: 639px) {
+  .gf-h1 {
+    top: calc(var(--gf-h) * 0.2);
+  }
+  .gf-hero-meta {
+    top: calc(var(--gf-h) * 0.2 + clamp(28px, 7.6vw, 136px) * 1.1 + 16px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .gf-root * {

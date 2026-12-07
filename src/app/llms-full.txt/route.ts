@@ -26,6 +26,7 @@ export function GET() {
     `- Core Stack: React.js, Next.js App Router, TypeScript, Node.js, Express.js, PostgreSQL, Prisma ORM, Redis, BullMQ, Socket.io, Docker`,
     `- Problem Solving: ${INITIAL_PERSONAL_INFO.dsaSolved} DSA problems solved | CodeChef ${INITIAL_PERSONAL_INFO.codechefRating} | Gujarat ACPC Diploma Rank 531`,
     `- Bio: ${INITIAL_PERSONAL_INFO.longAbout}`,
+    `- Resume (PDF): ${SITE_URL}${INITIAL_PERSONAL_INFO.resumePath}`,
     `- Contact: ${INITIAL_PERSONAL_INFO.email}`,
     `- GitHub: ${INITIAL_PERSONAL_INFO.socials.github}`,
     `- LinkedIn: ${INITIAL_PERSONAL_INFO.socials.linkedin}`,

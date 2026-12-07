@@ -19,12 +19,17 @@ export default function PageLoader() {
 
     let cancelled = false;
     const startedAt = performance.now();
-    const MIN_DURATION = 780;
-    const MAX_WAIT = 1800;
+    const MIN_DURATION = 240;
+    const MAX_WAIT = 950;
 
     const finish = () => {
       if (cancelled) return;
       cancelled = true;
+      try {
+        sessionStorage.setItem("mp_seen_loader", "1");
+      } catch {
+        // Ignore restricted storage
+      }
       setExiting(true);
       html.classList.remove("mp-loading");
       html.classList.add("mp-loader-exiting");

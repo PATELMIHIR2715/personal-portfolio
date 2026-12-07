@@ -25,6 +25,7 @@ export function GET() {
     `- LinkedIn: ${INITIAL_PERSONAL_INFO.socials.linkedin}`,
     `- LeetCode: ${INITIAL_PERSONAL_INFO.socials.leetcode}`,
     `- CodeChef: ${INITIAL_PERSONAL_INFO.socials.codechef} (${INITIAL_PERSONAL_INFO.codechefRating})`,
+    `- Resume (PDF): ${SITE_URL}${INITIAL_PERSONAL_INFO.resumePath}`,
     `- Email: ${INITIAL_PERSONAL_INFO.email}`,
     `- Full AI Dossier: ${SITE_URL}/llms-full.txt`,
     "",

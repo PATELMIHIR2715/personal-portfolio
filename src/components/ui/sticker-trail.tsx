@@ -388,7 +388,7 @@ export function StickerTrail({
 
   return (
     <div ref={host as React.RefObject<HTMLDivElement>} className={`relative touch-pan-y overflow-hidden ${className}`}>
-      <div ref={layer} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 opacity-75" />
+      <div ref={layer} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 opacity-60" />
       <div className="pointer-events-none relative z-10 size-full [&_a,&_button,&_input,&_label,&_select,&_textarea,&_[data-trail-ignore]]:pointer-events-auto">
         {children}
       </div>

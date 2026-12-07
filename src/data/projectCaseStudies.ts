@@ -21,7 +21,7 @@ export interface ProjectCaseStudyExtra {
 export const PROJECT_CASE_STUDIES: Record<string, ProjectCaseStudyExtra> = {
   "carpool-app": {
     badgeBg: "bg-[#F4A3EF]",
-    roleScope: "Full Stack Architect · Personal Flagship · Docker & CI/CD",
+    roleScope: "Full Stack Architect · Live App & Backend API · Docker & CI/CD",
     metrics: [
       { value: "50+", label: "REST API Endpoints" },
       { value: "9", label: "PostgreSQL Tables" },

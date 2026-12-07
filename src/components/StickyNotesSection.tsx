@@ -1,38 +1,43 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 const STICKY_NOTES = [
   {
     bg: "bg-[#F6E37A]",
     rotate: -3,
     offsetY: "",
-    quote:
-      "“Engineered a 50+ endpoint ride-sharing backend with Redis OTP boarding, BullMQ queues, and real-time Socket.io sync.”",
-    initials: "CA",
+    tag: "Concurrency Note",
+    summary:
+      "Prevented ride double-booking under race conditions via atomic SQL decrements inside Prisma transactions, backed by 10-min TTL Redis boarding OTPs.",
     title: "CarpoolApp Architecture",
-    meta: "PostgreSQL · Prisma · Redis · BullMQ",
+    meta: "Postgres · Prisma · Redis · BullMQ",
+    href: "/projects/carpool-app",
   },
   {
     bg: "bg-[#8FC3F2]",
     rotate: 2,
     offsetY: "md:translate-y-4",
-    quote:
-      "“Digitized Gujarat State Library award scoring across 9 evaluation categories with 7-role RBAC and automated PDF reports.”",
-    initials: "MA",
+    tag: "Governance & RBAC",
+    summary:
+      "Replaced district-level spreadsheets for Gujarat State Library with 7 isolated capability roles, clamped 9-category scoring, and instant PDF/Excel exports.",
     title: "Motibhai Amin Portal",
-    meta: "Live Production · dol-gialib.com",
+    meta: "Live · https://dol-gialib.com",
+    href: "/projects/motibhai-amin",
   },
   {
     bg: "bg-[#F29AD8]",
     rotate: -2,
     offsetY: "",
-    quote:
-      "“Built config-driven React UI forms, RBAC permission matrices, and an internal API mock proxy platform for engineering teams.”",
-    initials: "OX",
-    title: "OpenXcell Production UI",
-    meta: "React · TypeScript · Node.js",
+    tag: "Fintech Scale",
+    summary:
+      "Led Persona-to-Sumsub KYB migration across 500+ businesses and built schema-driven React form renderers cutting UI development time by 40%.",
+    title: "OpenXcell (Speed) Systems",
+    meta: "React · TypeScript · Sumsub KYB",
+    href: "/#about",
   },
 ];
 
@@ -52,7 +57,7 @@ export default function StickyNotesSection() {
           className="max-w-[820px] mx-auto text-center mb-16 md:mb-20"
         >
           <h2 className="font-display text-[32px] sm:text-[46px] md:text-[56px] leading-[1.08] font-medium tracking-[-0.035em] text-white text-balance">
-            The work{" "}
+            Engineering{" "}
             <motion.span
               initial={{ scale: 0 }}
               whileInView={{ scale: 1 }}
@@ -71,11 +76,11 @@ export default function StickyNotesSection() {
                 API
               </span>
             </motion.span>{" "}
-            speaks. <span className="text-[#7A7A7A]">Systems scale.</span>
+            notes. <span className="text-[#7A7A7A]">Built for scale.</span>
           </h2>
         </motion.div>
 
-        {/* 3 Tactile Square-ish Sticky-Note Cards in Relaxed Tilted Cluster */}
+        {/* 3 Tactile Architecture Field Notes in Relaxed Tilted Cluster */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-[1060px] mx-auto items-center">
           {STICKY_NOTES.map((note, idx) => (
             <motion.article
@@ -94,24 +99,33 @@ export default function StickyNotesSection() {
                 delay: idx * 0.12,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`min-h-[290px] flex flex-col justify-between p-8 rounded-sm ${note.bg} sticky-paper-grain text-[#161616] shadow-sticky ${note.offsetY} cursor-default`}
+              className={`min-h-[290px] flex flex-col justify-between p-8 rounded-sm ${note.bg} sticky-paper-grain text-[#161616] shadow-sticky ${note.offsetY}`}
             >
-              <p className="font-sans text-[18px] leading-[1.38] font-medium text-[#161616] text-pretty">
-                {note.quote}
-              </p>
-
-              <footer className="flex items-center gap-3.5 pt-8">
-                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#161616] text-[#EFE5D3] font-mono text-[12px] font-semibold shrink-0">
-                  {note.initials}
+              <div className="space-y-4">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#161616]/10 border border-[#161616]/15 font-mono text-[10.5px] uppercase tracking-[0.06em] font-semibold text-[#161616]">
+                  {note.tag}
                 </span>
-                <div>
-                  <p className="font-sans text-[14px] font-semibold text-[#161616]">
+                <p className="font-sans text-[17px] leading-[1.42] font-medium text-[#161616] text-pretty">
+                  {note.summary}
+                </p>
+              </div>
+
+              <footer className="flex items-end justify-between gap-3 pt-8 border-t border-[#161616]/10 mt-6">
+                <div className="min-w-0">
+                  <p className="font-sans text-[14.5px] font-semibold text-[#161616]">
                     {note.title}
                   </p>
-                  <p className="font-mono text-[12px] text-[#161616]/75">
+                  <p className="font-mono text-[11.5px] text-[#161616]/75 whitespace-nowrap truncate">
                     {note.meta}
                   </p>
                 </div>
+                <Link
+                  href={note.href}
+                  aria-label={`Read more about ${note.title}`}
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#161616] text-[#EFE5D3] hover:scale-105 transition-transform shrink-0"
+                >
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
               </footer>
             </motion.article>
           ))}

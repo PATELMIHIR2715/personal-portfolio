@@ -12,7 +12,9 @@ import {
   INITIAL_EXPERIENCES,
   INITIAL_EDUCATION,
   INITIAL_PERSONAL_INFO,
+  INITIAL_SKILL_CATEGORIES,
 } from "@/data/portfolioData";
+import { FileText } from "lucide-react";
 import { LinkPreview } from "@/components/ui/link-preview";
 
 type Capability = {
@@ -295,6 +297,35 @@ export default function ProcessSection() {
           ))}
         </div>
 
+        {/* Scannable Technical Stack Matrix */}
+        <div className="mt-10 pt-8 border-t border-[#202020]">
+          <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#7A7A7A] mb-4">
+            TECHNICAL STACK &amp; SYSTEMS TOOLING
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {INITIAL_SKILL_CATEGORIES.map((group) => (
+              <div
+                key={group.category}
+                className="rounded-2xl bg-[#161616] border border-[#242424] p-4 space-y-2.5"
+              >
+                <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#EFE5D3]/80">
+                  {group.category}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill.name}
+                      className="px-2 py-0.5 rounded-full bg-[#1E1E1E] border border-[#2B2B2B] font-mono text-[11px] text-[#B5B5B5]"
+                    >
+                      {skill.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Divider */}
         <div className="my-16 border-t border-[#262626]" />
 
@@ -342,7 +373,7 @@ export default function ProcessSection() {
                   {INITIAL_PERSONAL_INFO.yearsExp}
                 </div>
                 <div className="font-mono text-[11px] text-[#7A7A7A] uppercase mt-1">
-                  Years Building
+                  Years Hands-On
                 </div>
               </motion.div>
               <motion.div
@@ -370,6 +401,18 @@ export default function ProcessSection() {
                 </div>
               </motion.div>
             </div>
+
+            <div className="pt-2">
+              <a
+                href={INITIAL_PERSONAL_INFO.resumePath}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#EFE5D3] text-[#141414] font-sans text-[13.5px] font-medium hover:bg-white transition-colors"
+              >
+                <FileText className="w-4 h-4 text-[#D4430C]" aria-hidden="true" />
+                <span>View Resume (PDF)</span>
+              </a>
+            </div>
           </motion.div>
 
           {/* Right Experience & Education Timeline */}
@@ -393,16 +436,37 @@ export default function ProcessSection() {
                       aria-hidden="true"
                       className="hidden sm:block absolute left-0 top-5 bottom-5 w-[2px] rounded-full bg-[#D4430C] scale-y-0 group-hover:scale-y-100 origin-center transition-transform duration-250"
                     />
-                    <div className="space-y-1.5 max-w-lg sm:pl-2 transition-transform duration-200 group-hover:translate-x-1">
+                    <div className="space-y-2 max-w-xl sm:pl-2 transition-transform duration-200 group-hover:translate-x-1">
                       <div className="font-display text-[18px] font-medium text-[#EFE5D3] group-hover:text-white transition-colors">
                         {exp.role}{" "}
                         <span className="text-[#7A7A7A] group-hover:text-[#A3A3A3] transition-colors">
                           · {exp.company}
                         </span>
                       </div>
-                      <p className="font-sans text-[14px] leading-[1.55] text-[#A3A3A3] group-hover:text-[#C4C4C4] transition-colors">
-                        {exp.description[0]}
-                      </p>
+                      <ul className="space-y-1.5">
+                        {exp.description.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex items-start gap-2 font-sans text-[13.5px] leading-[1.55] text-[#A3A3A3] group-hover:text-[#C8C8C8] transition-colors"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 w-1 h-1 rounded-full bg-[#D4430C] shrink-0"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {exp.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="px-2 py-0.5 rounded-full bg-[#1C1C1C] border border-[#2B2B2B] font-mono text-[10.5px] text-[#9E9E9E]"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                     <div className="font-mono text-[12px] text-[#7A7A7A] group-hover:text-[#A3A3A3] shrink-0 sm:text-right transition-colors">
                       <div>{exp.period}</div>

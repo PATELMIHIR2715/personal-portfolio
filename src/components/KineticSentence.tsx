@@ -389,7 +389,7 @@ const KS_CSS = `
 }
 .ks-track {
   position: relative;
-  height: calc(var(--ks-h) * 4.5);
+  height: calc(var(--ks-h) * 2.7);
   background: #000000;
 }
 .ks-stage {

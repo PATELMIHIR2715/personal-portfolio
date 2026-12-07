@@ -2,7 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { GithubIcon } from "@/components/Icons";
 import { INITIAL_PROJECTS, PROJECT_PREVIEWS } from "@/data/portfolioData";
 import { LinkPreview } from "@/components/ui/link-preview";
 
@@ -23,7 +26,7 @@ export default function SelectedWork() {
               (0{INITIAL_PROJECTS.length})
             </span>
           </div>
-          <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5C5C]">
+          <span className="hidden lg:inline font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5C5C]">
             HOVER ANY PROJECT TITLE TO PREVIEW
           </span>
         </div>
@@ -48,6 +51,21 @@ export default function SelectedWork() {
                 className="group relative border-b border-[#EAEAEA] hover:bg-white transition-colors duration-150"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 lg:gap-6 py-7 px-3 md:px-5">
+                  {/* Compact Touch Preview Thumbnail (< lg screens where hover is unavailable) */}
+                  <Link
+                    href={`/projects/${project.id}`}
+                    className="lg:hidden relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[#EAEAEA] bg-[#141414]"
+                    aria-label={`Preview ${project.title}`}
+                  >
+                    <Image
+                      src={preview.hoverSrc || preview.imageSrc}
+                      alt={`${project.title} preview`}
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
+                  </Link>
+
                   {/* Category */}
                   <div className="lg:col-span-2">
                     <span className="font-mono text-[12.5px] text-[#5C5C5C] tabular-nums">
@@ -77,7 +95,7 @@ export default function SelectedWork() {
                     </p>
                   </div>
 
-                  {/* Stack Pills + Case Study CTA */}
+                  {/* Stack Pills + Direct Proof Links + Case Study CTA */}
                   <div className="lg:col-span-4 flex flex-wrap lg:flex-nowrap items-center lg:justify-end gap-2">
                     {project.stack.slice(0, 2).map((tech) => (
                       <span
@@ -87,9 +105,36 @@ export default function SelectedWork() {
                         {tech}
                       </span>
                     ))}
+
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit live deployment for ${project.title}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-[#D4430C]/30 bg-white font-mono text-[11px] font-medium text-[#D4430C] hover:bg-[#D4430C] hover:text-white transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>Live</span>
+                        <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    )}
+
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View source repository for ${project.title}`}
+                        title="GitHub Repository"
+                        className="inline-flex items-center justify-center w-7 h-7 rounded-full border border-[#EAEAEA] bg-white text-[#5C5C5C] hover:border-[#141414] hover:text-[#141414] transition-colors shrink-0"
+                      >
+                        <GithubIcon className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+
                     <Link
                       href={`/projects/${project.id}`}
-                      className="inline-flex items-center gap-1.5 py-2 -my-2 px-1 font-sans text-[13.5px] font-medium text-[#141414] ml-2 group-hover:text-[#D4430C] transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 py-2 -my-2 px-1 font-sans text-[13.5px] font-medium text-[#141414] ml-1.5 group-hover:text-[#D4430C] transition-colors whitespace-nowrap shrink-0"
                     >
                       <span>Case Study</span>
                       <span
