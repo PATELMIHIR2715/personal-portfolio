@@ -6,6 +6,7 @@ import PageLoader from "@/components/PageLoader";
 import ScrollProgressRail from "@/components/ScrollProgressRail";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { INITIAL_PERSONAL_INFO } from "@/data/portfolioData";
+import { Analytics } from "@vercel/analytics/next";
 
 const interTight = localFont({
   src: "./fonts/inter-tight-latin.woff2",
@@ -260,6 +261,7 @@ export default function RootLayout({
         <ScrollProgressRail />
         <ServiceWorkerRegister />
         <SmoothScroll>{children}</SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );
