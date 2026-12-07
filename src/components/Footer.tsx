@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Check, Copy, FileText } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { INITIAL_PERSONAL_INFO } from "@/data/portfolioData";
 import { StickerTrail } from "@/components/ui/sticker-trail";
 import { FlowButton } from "@/components/ui/flow-button";
@@ -73,16 +73,6 @@ export default function Footer() {
                   {copied ? "Copied to clipboard" : INITIAL_PERSONAL_INFO.email}
                 </span>
               </button>
-
-              <a
-                href={INITIAL_PERSONAL_INFO.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full border border-[#2E2E2E] bg-[#181818] text-[#EFE5D3] font-mono text-[13px] transition-colors hover:border-[#EFE5D3]"
-              >
-                <FileText className="w-4 h-4 text-[#D4430C]" aria-hidden="true" />
-                <span>Resume (PDF)</span>
-              </a>
             </div>
           </div>
 
@@ -123,14 +113,6 @@ export default function Footer() {
                 className="inline-flex items-center py-2 -my-2 font-mono text-[12px] text-[#A3A3A3] hover:text-[#EFE5D3] transition-colors"
               >
                 LeetCode
-              </a>
-              <a
-                href={INITIAL_PERSONAL_INFO.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center py-2 -my-2 font-mono text-[12px] text-[#EFE5D3] hover:text-[#D4430C] transition-colors"
-              >
-                Resume
               </a>
               <Link
                 href="/blog"

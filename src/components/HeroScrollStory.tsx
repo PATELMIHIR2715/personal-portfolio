@@ -4,7 +4,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { FlowButton } from "@/components/ui/flow-button";
-import { INITIAL_PERSONAL_INFO } from "@/data/portfolioData";
 
 type CardItem = {
   id: string;
@@ -622,15 +621,6 @@ export default function HeroScrollStory() {
               >
                 <span>View Work</span>
                 <span aria-hidden="true">↓</span>
-              </a>
-              <a
-                href={INITIAL_PERSONAL_INFO.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#D4D4D4] bg-white/95 text-[#141414] font-sans text-[12.5px] font-medium hover:border-[#141414] transition-colors"
-              >
-                <span>Resume (PDF)</span>
-                <span aria-hidden="true">↗</span>
               </a>
             </div>
             <div className="gf-scroll-hint font-mono text-[11px] uppercase tracking-[0.08em] text-[#8E8E8E] pt-0.5">
