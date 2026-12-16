@@ -8,7 +8,7 @@ export const EXTENDED_BLOG_POSTS: BlogPost[] = [
       "Handling HMAC signature verification, duplicate delivery, out-of-order events, and ledger safety in production payment infrastructure.",
     category: "Backend Architecture",
     readTime: "8 min read",
-    publishedAt: "February 2026",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["Payments", "Webhooks", "PostgreSQL", "Node.js", "Idempotency"],
     content: `
@@ -90,7 +90,7 @@ export async function processPaymentWebhook(event: PaymentEvent) {
       "How to turn 400ms sequential scans into sub-2ms index-only lookups across multi-tenant relational tables.",
     category: "Backend Architecture",
     readTime: "9 min read",
-    publishedAt: "January 2026",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["PostgreSQL", "Indexing", "SQL", "Performance", "Prisma"],
     content: `
@@ -153,7 +153,7 @@ Watch specifically for **Buffers: shared hit** versus **shared read** and **Rows
       "Eliminating deep-page latency spikes and duplicate feed items using composite (created_at, id) keyset cursors in PostgreSQL and Prisma.",
     category: "Backend Architecture",
     readTime: "7 min read",
-    publishedAt: "January 2026",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["PostgreSQL", "Pagination", "API Design", "Prisma", "Performance"],
     content: `
@@ -225,7 +225,7 @@ export async function listFeedPage(cursor?: string, take = 20) {
       "How to rename columns, backfill millions of rows, and deploy schema changes across rolling Node.js containers without breaking live requests.",
     category: "Cloud & DevOps",
     readTime: "7 min read",
-    publishedAt: "December 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["PostgreSQL", "Prisma", "DevOps", "Migrations", "Zero Downtime"],
     content: `
@@ -281,7 +281,7 @@ ALTER TABLE users
       "Preventing boundary-burst spikes and race conditions across multiple Node.js instances using atomic Redis Lua rate limiters.",
     category: "System Design",
     readTime: "8 min read",
-    publishedAt: "January 2026",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["System Design", "Redis", "Lua", "Rate Limiting", "Security"],
     content: `
@@ -351,7 +351,7 @@ return { allowed, math.floor(tokens) }
       "Designing fast Redis read caches that stay consistent with PostgreSQL and never collapse under thundering-herd key expirations.",
     category: "System Design",
     readTime: "7 min read",
-    publishedAt: "December 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["Redis", "Caching", "System Design", "Node.js", "Scalability"],
     content: `
@@ -413,7 +413,7 @@ export async function getCachedOrCompute<T>(
       "Closing stateless JWT revocation gaps using HttpOnly cookies, rotating refresh token families, and automatic replay detection.",
     category: "Security & Auth",
     readTime: "8 min read",
-    publishedAt: "January 2026",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["JWT", "Auth", "Security", "Cookies", "PostgreSQL"],
     content: `
@@ -469,7 +469,7 @@ export async function rotateRefreshToken(rawToken: string) {
       "Preventing slow third-party gateways, Notion syncs, or SMS providers from cascading into total Node.js service outages.",
     category: "System Design",
     readTime: "7 min read",
-    publishedAt: "November 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["Resilience", "System Design", "Node.js", "TypeScript", "APIs"],
     content: `
@@ -542,7 +542,7 @@ export class CircuitBreaker {
       "Eliminating dual-write bugs between relational database commits and Redis background job queues with an atomic outbox table.",
     category: "Distributed Queues",
     readTime: "8 min read",
-    publishedAt: "January 2026",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["Outbox Pattern", "PostgreSQL", "BullMQ", "Distributed Systems", "Node.js"],
     content: `
@@ -610,7 +610,7 @@ FOR UPDATE SKIP LOCKED;
       "Cutting container image sizes by 75% with Next.js standalone output, non-root runtime users, and cached GitHub Actions pipelines.",
     category: "Cloud & DevOps",
     readTime: "7 min read",
-    publishedAt: "December 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["Docker", "GitHub Actions", "Next.js", "CI/CD", "DevOps"],
     content: `
@@ -664,7 +664,7 @@ CMD ["node", "server.js"]
       "Correlating HTTP requests, Prisma queries, and async background jobs with a single traceId—without passing context manually everywhere.",
     category: "Developer Tooling",
     readTime: "6 min read",
-    publishedAt: "November 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["Observability", "Node.js", "AsyncLocalStorage", "Logging", "Express"],
     content: `
@@ -712,7 +712,7 @@ When a controller enqueues a background job, include \`traceId: traceStore.getSt
       "Practical strategies for additive JSON evolution, deprecation headers, and contract testing across mobile and web consumers.",
     category: "Backend Architecture",
     readTime: "6 min read",
-    publishedAt: "October 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["REST API", "TypeScript", "Contract Testing", "Versioning", "Backend"],
     content: `
@@ -761,7 +761,7 @@ Centralizing backward compatibility at the Zod boundary keeps core business serv
       "Keeping JavaScript bundles lean, isolating interactive islands cleanly, and avoiding accidental client hydration bloat in Next.js.",
     category: "Frontend Engineering",
     readTime: "7 min read",
-    publishedAt: "February 2026",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["Next.js", "React", "App Router", "Performance", "TypeScript"],
     content: `
@@ -810,7 +810,7 @@ export default function CaseStudySection({ snippet }: { snippet: string }) {
       "Making task toggles, seat locks, and dashboard actions feel instantaneous while handling server rejections and out-of-order responses cleanly.",
     category: "Frontend Engineering",
     readTime: "6 min read",
-    publishedAt: "December 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["React.js", "Optimistic UI", "State Management", "TypeScript", "UX"],
     content: `
@@ -868,7 +868,7 @@ export function createOptimisticToggle<T extends { id: string; done: boolean }>(
       "Implementing visible focus rings, Escape/arrow keyboard flows, semantic landmarks, and reduced-motion fallbacks in React & Tailwind.",
     category: "Frontend Engineering",
     readTime: "6 min read",
-    publishedAt: "November 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["Accessibility", "a11y", "React.js", "Tailwind CSS", "Motion"],
     content: `
@@ -918,7 +918,7 @@ Pairing \`useReducedMotion()\` in JavaScript timelines with a global \`@media (p
       "Closing the gap between TypeScript compile-time types and untrusted runtime JSON payloads across Express APIs and React forms.",
     category: "Full Stack Systems",
     readTime: "6 min read",
-    publishedAt: "October 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["TypeScript", "Zod", "Validation", "Express", "Full Stack"],
     content: `
@@ -968,7 +968,7 @@ Apply the exact same pattern at server startup using \`EnvSchema.parse(process.e
       "Preventing dropped in-flight bookings, stale Redis job locks, and 502 errors during rolling deploys by handling SIGTERM properly.",
     category: "Cloud & DevOps",
     readTime: "7 min read",
-    publishedAt: "September 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["Node.js", "Graceful Shutdown", "BullMQ", "Prisma", "DevOps"],
     content: `

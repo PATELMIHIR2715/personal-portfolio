@@ -249,7 +249,7 @@ export const boardingOtpWorker = new Worker(
     problem:
       "Organizing multi-round knockout and league tournaments manually leads to scheduling conflicts, inconsistent bracket seeding, and delayed scoreboards.",
     architecture:
-      "Built a full-stack Express + MongoDB + React admin panel that generates round-by-round match pairings, validates live score submissions, and propagates winners automatically to subsequent rounds.",
+      "Built a full-stack PHP + MySQL REST API and Bootstrap admin panel that generates round-by-round match pairings, validates live score submissions, and propagates winners automatically to subsequent rounds.",
     decisions: [
       {
         title: "Explicit Parent-Pointer Bracket Tree",
@@ -267,42 +267,48 @@ export const boardingOtpWorker = new Worker(
           "Prevents editing finished round scores once a downstream match is already live, keeping tournament history consistent.",
       },
     ],
-    terminalTitle: "tournament-api · src/brackets",
-    terminalStatus: "Node.js · Express · MongoDB · React",
+    terminalTitle: "tournament-api · brackets",
+    terminalStatus: "PHP · MySQL · Bootstrap · JS",
     tabs: [
       {
-        label: "bracketGenerator.ts",
-        filename: "services/bracketGenerator.ts",
+        label: "bracket-generator.php",
+        filename: "api/bracket-generator.php",
         note: "Round-one seeding with automatic bye handling",
-        code: `export function pairBracketTeams(teamIds: string[]) {
-  const matches = [];
-  for (let i = 0; i < teamIds.length; i += 2) {
-    const home = teamIds[i];
-    const away = teamIds[i + 1] ?? null;
-    matches.push({
-      round: 1,
-      homeTeamId: home,
-      awayTeamId: away,
-      winnerTeamId: away ? null : home,
-      status: away ? "SCHEDULED" : "COMPLETED",
-    });
+        code: `function pairBracketTeams(array $teamIds): array {
+  $matches = [];
+  $count = count($teamIds);
+  for ($i = 0; $i < $count; $i += 2) {
+    $home = $teamIds[$i];
+    $away = $teamIds[$i + 1] ?? null;
+    $matches[] = [
+      'round' => 1,
+      'home_team_id' => $home,
+      'away_team_id' => $away,
+      'winner_team_id' => $away ? null : $home,
+      'status' => $away ? 'SCHEDULED' : 'COMPLETED',
+    ];
   }
-  return matches;
+  return $matches;
 }`,
       },
       {
-        label: "advanceWinner.ts",
-        filename: "services/advanceWinner.ts",
-        note: "Propagating finalized match winners to the next round",
-        code: `export async function finalizeMatch(matchId: string, winnerId: string) {
-  const match = await MatchModel.findByIdAndUpdate(
-    matchId,
-    { winnerTeamId: winnerId, status: "COMPLETED" },
-    { new: true }
+        label: "advance-winner.php",
+        filename: "api/advance-winner.php",
+        note: "Propagating finalized match winners to the next round in MySQL",
+        code: `function finalizeMatch(PDO $pdo, int $matchId, int $winnerId): void {
+  $stmt = $pdo->prepare(
+    "UPDATE matches SET winner_team_id = ?, status = 'COMPLETED' WHERE id = ?"
   );
-  if (match?.nextMatchId && match.nextSlot) {
-    const field = match.nextSlot === "home" ? "homeTeamId" : "awayTeamId";
-    await MatchModel.findByIdAndUpdate(match.nextMatchId, { [field]: winnerId });
+  $stmt->execute([$winnerId, $matchId]);
+
+  $next = $pdo->prepare("SELECT next_match_id, next_slot FROM matches WHERE id = ?");
+  $next->execute([$matchId]);
+  $row = $next->fetch(PDO::FETCH_ASSOC);
+
+  if (!empty($row['next_match_id']) && in_array($row['next_slot'], ['home', 'away'], true)) {
+    $col = $row['next_slot'] === 'home' ? 'home_team_id' : 'away_team_id';
+    $pdo->prepare("UPDATE matches SET {$col} = ? WHERE id = ?")
+        ->execute([$winnerId, (int) $row['next_match_id']]);
   }
 }`,
       },

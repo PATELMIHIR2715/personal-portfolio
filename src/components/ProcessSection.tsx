@@ -65,7 +65,7 @@ const SKILL_PROOF: Record<string, SkillProof> = {
   "Redis Caching": { label: "OTP TTL & BullMQ Queues", href: "/blog/redis-bullmq-background-queues" },
   "Socket.io WebSockets": { label: "CarpoolApp Live Chat & Seats", href: "/projects/carpool-app" },
   "BullMQ Job Queues": { label: "CarpoolApp Async Queues", href: "/projects/carpool-app" },
-  MongoDB: { label: "Motibhai · Tournament Engine", href: "/projects/tournament-app" },
+  MongoDB: { label: "Motibhai Award Portal", href: "/projects/motibhai-amin" },
   "REST API Design": { label: "CarpoolApp · DevTool Proxy", href: "/projects/custom-api-tooling" },
   "Role-Based Access Control (RBAC)": { label: "Motibhai 7-Role Matrix", href: "/projects/motibhai-amin" },
   "SDK & API Integrations": { label: "Sumsub KYB · Notion Sync", href: "/#about" },

@@ -186,7 +186,7 @@ export const INITIAL_PROJECTS: Project[] = [
     subtitle: "Admin Panel & API Engine",
     tagline: "End-to-end tournament orchestrator for match scheduling, team tracking, and live results.",
     category: "Full Stack",
-    stack: ["JavaScript", "Node.js", "Express", "MongoDB", "React"],
+    stack: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     description: "Complete backend API and admin dashboard pairing for managing multi-stage tournament brackets and score updating.",
     highlights: [
       "Tournament creation and match bracket generation",

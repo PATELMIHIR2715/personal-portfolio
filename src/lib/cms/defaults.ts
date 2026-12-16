@@ -82,7 +82,7 @@ const SKILL_PROOF_DEFAULTS: Record<
   "Redis Caching": { proofLabel: "OTP TTL & BullMQ Queues", proofHref: "/blog/redis-bullmq-background-queues" },
   "Socket.io WebSockets": { proofLabel: "CarpoolApp Live Chat & Seats", proofHref: "/projects/carpool-app" },
   "BullMQ Job Queues": { proofLabel: "CarpoolApp Async Queues", proofHref: "/projects/carpool-app" },
-  MongoDB: { proofLabel: "Motibhai · Tournament Engine", proofHref: "/projects/tournament-app" },
+  MongoDB: { proofLabel: "Motibhai Award Portal", proofHref: "/projects/motibhai-amin" },
   "REST API Design": { proofLabel: "CarpoolApp · DevTool Proxy", proofHref: "/projects/custom-api-tooling" },
   "Role-Based Access Control (RBAC)": { proofLabel: "Motibhai 7-Role Matrix", proofHref: "/projects/motibhai-amin" },
   "SDK & API Integrations": { proofLabel: "Sumsub KYB · Notion Sync", proofHref: "/#about" },

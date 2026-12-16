@@ -34,13 +34,15 @@ export const metadata: Metadata = {
     template: "%s | Mihir Patel",
   },
   description:
-    "Portfolio & engineering notes of Mihir Patel (patelmihir2715), Full Stack Developer at OpenXcell building React.js, Next.js, TypeScript, Node.js, PostgreSQL, Redis & BullMQ systems. Creator of CarpoolApp & Motibhai Amin Award Portal. 600+ DSA solved — available globally.",
+    "Portfolio & engineering notes of Mihir Patel (patelmihir2715), Full Stack Developer at OpenXcell building React.js, Next.js, TypeScript, Node.js, PostgreSQL, Redis & BullMQ systems. Creator of CarpoolApp & Motibhai Amin Award Portal. 600+ DSA solved — Gandhinagar / Ahmedabad, India.",
   keywords: [
     "Mihir Patel",
     "Patel Mihir",
     "patelmihir2715",
     "patelmihir",
     "Mihir 2715",
+    "Mihir Patel Gandhinagar",
+    "Mihir Patel Ahmedabad",
     "Mihir Patel Full Stack Developer",
     "Mihir Patel Software Engineer",
     "Mihir Patel OpenXcell",
@@ -171,6 +173,7 @@ export default function RootLayout({
         ],
         address: {
           "@type": "PostalAddress",
+          addressLocality: "Gandhinagar",
           addressRegion: "Gujarat",
           addressCountry: "IN",
         },

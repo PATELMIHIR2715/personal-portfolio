@@ -11,7 +11,7 @@ const BASE_BLOG_POSTS: BlogPost[] = [
       "How I designed reliable background job pipelines, Redis-backed OTP boarding flows, and sliding-window rate limiters for CarpoolApp.",
     category: "Distributed Queues",
     readTime: "8 min read",
-    publishedAt: "February 2026",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["Redis", "BullMQ", "Node.js", "TypeScript", "CarpoolApp"],
     content: `
@@ -121,7 +121,7 @@ export const tripWorker = new Worker(
       "Moving past brittle role-name conditionals to a capability-driven authorization matrix across Express middleware and React UI guards.",
     category: "Security & Auth",
     readTime: "7 min read",
-    publishedAt: "January 2026",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["RBAC", "Node.js", "React.js", "JWT", "Security"],
     content: `
@@ -227,7 +227,7 @@ export function PermissionGuard({ permission, fallback = null, children }: Guard
       "Cutting onboarding and admin form delivery time by 40% using typed JSON field blueprints, Zod schemas, and reusable Formik controls.",
     category: "Frontend Engineering",
     readTime: "6 min read",
-    publishedAt: "December 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["React.js", "TypeScript", "Zod", "Formik", "UI Systems"],
     content: `
@@ -325,7 +325,7 @@ export function FormFieldRenderer<T extends Record<string, unknown>>({
       "Using atomic conditional updates, row-level locks, and transaction isolation in CarpoolApp to eliminate double-booked seats under concurrent load.",
     category: "Backend Architecture",
     readTime: "7 min read",
-    publishedAt: "January 2026",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["PostgreSQL", "Prisma", "Concurrency", "CarpoolApp", "Transactions"],
     content: `
@@ -408,7 +408,7 @@ When a confirmed passenger cancels, CarpoolApp does not simply increment \`avail
       "Authenticating WebSocket connections, isolating trip rooms, and syncing live seat availability cleanly in Node.js and React.",
     category: "Backend Architecture",
     readTime: "6 min read",
-    publishedAt: "December 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["Socket.io", "WebSockets", "JWT", "Node.js", "CarpoolApp"],
     content: `
@@ -483,7 +483,7 @@ Mobile networks drop WebSocket connections frequently when riders travel. Rather
       "Inside the DevTool API Platform: bypassing browser CORS barriers safely, measuring request latency, generating dynamic mocks, and syncing docs to Notion.",
     category: "Developer Tooling",
     readTime: "7 min read",
-    publishedAt: "November 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["Node.js", "TypeScript", "API Proxy", "DX", "Notion API"],
     content: `
@@ -558,7 +558,7 @@ Stale documentation happens when engineers write API docs separately from testin
       "Lessons from building the Motibhai Amin Award Portal for Gujarat State Library: 9-category scoring rules, auditability, and reliable document exports.",
     category: "Full Stack Systems",
     readTime: "7 min read",
-    publishedAt: "October 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["MongoDB", "Express", "RBAC", "PDF", "Government Portal"],
     content: `
@@ -574,14 +574,8 @@ Designing for government workflows demands **deterministic calculations, clear a
 
 All scoring logic executes on the server using clamped category caps so a client payload can never submit marks above a category's legal maximum.
 
-\`\`\`typescript
-export interface CategoryInput {
-  categoryId: string;
-  maxMarks: number;
-  awardedMarks: number;
-}
-
-export function evaluateSubmission(categories: CategoryInput[]) {
+\`\`\`javascript
+export function evaluateSubmission(categories) {
   const normalized = categories.map((cat) => ({
     ...cat,
     validMarks: Math.max(0, Math.min(cat.awardedMarks, cat.maxMarks)),
@@ -619,9 +613,9 @@ Generating dozens of multi-page PDF dossiers or large Excel sheets can spike mem
       "Designing match pairing algorithms, bye rounds, and automatic winner advancement in the Tournament Management System.",
     category: "Backend Architecture",
     readTime: "6 min read",
-    publishedAt: "September 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
-    tags: ["Node.js", "MongoDB", "Algorithms", "State Machine", "Brackets"],
+    tags: ["PHP", "MySQL", "JavaScript", "Algorithms", "State Machine"],
     content: `
 ### Why Ad-Hoc Bracket Updates Break
 
@@ -635,18 +629,18 @@ Treating every match node as a **deterministic state machine** with explicit par
 
 Each match knows its \`round\`, \`position\`, and \`nextMatchId\`, along with which slot (\`"home"\` or \`"away"\`) its winner advances into.
 
-\`\`\`typescript
-export interface BracketMatch {
-  id: string;
-  round: number;
-  position: number;
-  homeTeamId: string | null;
-  awayTeamId: string | null;
-  winnerTeamId: string | null;
-  nextMatchId: string | null;
-  nextSlot: "home" | "away" | null;
-  status: "PENDING" | "LIVE" | "COMPLETED";
-}
+\`\`\`php
+$matchNode = [
+  'id'             => 104,
+  'round'          => 1,
+  'position'       => 2,
+  'home_team_id'   => 12,
+  'away_team_id'   => 19,
+  'winner_team_id' => null,
+  'next_match_id'  => 112,
+  'next_slot'      => 'home', // 'home' | 'away'
+  'status'         => 'PENDING', // 'PENDING' | 'LIVE' | 'COMPLETED'
+];
 \`\`\`
 
 ---
@@ -655,22 +649,25 @@ export interface BracketMatch {
 
 When the participant count is not a clean power of two, odd slots receive an automatic \`BYE\` advancement during seeding so downstream rounds remain balanced.
 
-\`\`\`typescript
-export function buildInitialRound(teamIds: string[]) {
-  const matches = [];
-  for (let i = 0; i < teamIds.length; i += 2) {
-    const home = teamIds[i];
-    const away = teamIds[i + 1] ?? null;
+\`\`\`php
+function buildInitialRound(array $teamIds): array {
+  $matches = [];
+  $count = count($teamIds);
 
-    matches.push({
-      round: 1,
-      homeTeamId: home,
-      awayTeamId: away,
-      winnerTeamId: away ? null : home,
-      status: away ? "PENDING" : "COMPLETED",
-    });
+  for ($i = 0; $i < $count; $i += 2) {
+    $home = $teamIds[$i];
+    $away = $teamIds[$i + 1] ?? null;
+
+    $matches[] = [
+      'round'          => 1,
+      'home_team_id'   => $home,
+      'away_team_id'   => $away,
+      'winner_team_id' => $away ? null : $home,
+      'status'         => $away ? 'PENDING' : 'COMPLETED',
+    ];
   }
-  return matches;
+
+  return $matches;
 }
 \`\`\`
 
@@ -692,7 +689,7 @@ When an admin finalizes a match score:
       "How the Admin To-Do WordPress plugin integrates natively with WP Admin menus, capability checks, and zero-reload AJAX updates.",
     category: "Full Stack Systems",
     readTime: "5 min read",
-    publishedAt: "August 2025",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["PHP", "WordPress", "AJAX", "Security", "Plugins"],
     content: `
@@ -770,7 +767,7 @@ add_action('wp_ajax_stp_toggle_task', function () {
       "How competitive programming habits—O(1) lookups, avoiding accidental quadratic loops, and state normalization—translate directly into fast React apps.",
     category: "Frontend Engineering",
     readTime: "6 min read",
-    publishedAt: "February 2026",
+    publishedAt: "December 2026",
     author: "Mihir Patel",
     tags: ["React.js", "Performance", "DSA", "TypeScript", "60fps"],
     content: `
