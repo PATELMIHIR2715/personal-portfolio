@@ -199,6 +199,10 @@ export default function RootLayout({
           INITIAL_PERSONAL_INFO.socials.linkedin,
           INITIAL_PERSONAL_INFO.socials.codechef,
           INITIAL_PERSONAL_INFO.socials.leetcode,
+          "https://peerlist.io/patelmihir2715",
+          "https://contra.com/patelmihir2715",
+          "https://dev.to/patelmihir2715",
+          "https://hashnode.com/@patelmihir2715",
         ],
         subjectOf: [
           {
