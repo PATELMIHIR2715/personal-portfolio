@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mihir Patel (`patelmihir2715`) — Engineering Portfolio & Blog
 
-## Getting Started
+Live site: **[https://patelmihir.vercel.app/](https://patelmihir.vercel.app/)**
 
-First, run the development server:
+Full-stack engineering portfolio, architecture case studies, and 27 production deep-dive articles built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **PostgreSQL**.
+
+## Highlights
+
+- **Case Studies (`/projects/*`):** Deep architectural breakdowns for [CarpoolApp](https://patelmihir.vercel.app/projects/carpool-app), [Motibhai Amin Award Portal](https://patelmihir.vercel.app/projects/motibhai-amin), [DevTool API Platform](https://patelmihir.vercel.app/projects/custom-api-tooling), and [Tournament Management System](https://patelmihir.vercel.app/projects/tournament-app).
+- **Engineering Blog (`/blog/*`):** 27 technical articles covering Redis/BullMQ queues, PostgreSQL concurrency & indexing, RBAC permission matrices, config-driven React forms, Socket.io JWT rooms, and Next.js App Router patterns.
+- **Technical SEO & Machine Discovery:** Dynamic `sitemap.xml`, `robots.txt`, dynamic OpenGraph/Twitter image generation, JSON-LD (`Person`, `ProfilePage`, `WebSite`, `BlogPosting`, `SoftwareApplication`), plus `/llms.txt` and `/llms-full.txt`.
+- **CMS & Admin Panel (`/admin`):** Protected PostgreSQL-backed admin dashboard for managing projects, experiences, skills, notes, and blog posts.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- **Styling & Motion:** Tailwind CSS v4, Framer Motion, Lenis Smooth Scroll
+- **Database:** PostgreSQL (`pg`) with fallback static defaults
+- **Deployment:** Vercel + Analytics + Speed Insights
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Author
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Mihir Patel** — Full Stack Engineer @ OpenXcell (Speed) · Gandhinagar / Ahmedabad, Gujarat, India
+- **Portfolio:** [https://patelmihir.vercel.app/](https://patelmihir.vercel.app/)
+- **LinkedIn:** [https://www.linkedin.com/in/patelmihir2715/](https://www.linkedin.com/in/patelmihir2715/)
+- **GitHub:** [https://github.com/PATELMIHIR2715](https://github.com/PATELMIHIR2715)
+- **LeetCode:** [https://leetcode.com/u/patelmihir/](https://leetcode.com/u/patelmihir/)
+- **CodeChef:** [https://www.codechef.com/users/patelmihir2715](https://www.codechef.com/users/patelmihir2715)
